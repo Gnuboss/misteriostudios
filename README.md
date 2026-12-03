@@ -32,7 +32,7 @@ Fonts (Righteous, Space Grotesk, Space Mono) are self-hosted via Fontsource, so 
 
 ## Before launch
 
-- [ ] Set the enquiry email in `src/data/site.ts` (`email`). Forms post to FormSubmit, which emails that address; confirm the first submission it sends.
+- [ ] Enquiries go to im@bronson.co.za (`email` in `src/data/site.ts`). FormSubmit sends a one-time activation email on the first form post: click it to start receiving submissions.
 - [ ] Replace the colour blocks in `ProjectCards.astro` with screenshots of each site.
 - [ ] Confirm build timelines in the FAQs (branding, websites, WordPress page).
 - [ ] Set Divi 5 migration prices (`src/pages/divi-5-migration.astro`).

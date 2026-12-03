@@ -15,8 +15,8 @@ export const site = {
     country: 'Costa Rica',
     countryCode: 'CR',
   },
-  // TODO: set the address that receives enquiries; FormSubmit sends form posts here.
-  email: 'hello@example.com',
+  // Enquiries: FormSubmit emails every form post to this address.
+  email: 'im@bronson.co.za',
   sameAs: [
     'https://bronson.co.za',
     'https://www.linkedin.com/in/bronsonharrington/',
