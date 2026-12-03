@@ -21,6 +21,7 @@ const year = new Date().getFullYear();
       <a href="/legal/">All legal</a>
       <a href="/about/">About</a>
       <a href="/sitemap/">Sitemap</a>
+      <button type="button" class="linklike" data-notice-open>Privacy notice</button>
     </nav>
   </div>
   <div class="container small">© {year} {site.founder} trading as {site.name}. Prices in USD.</div>
@@ -34,5 +35,7 @@ const year = new Date().getFullYear();
   a { color: var(--link-on-night); }
   nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; }
   nav a { color: var(--on-night); }
+  .linklike { all: unset; cursor: pointer; color: var(--on-night); text-decoration: underline; text-underline-offset: 3px; }
+  .linklike:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
   .small { margin-top: 32px; color: var(--on-night-muted); }
 </style>

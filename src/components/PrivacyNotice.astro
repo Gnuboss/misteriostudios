@@ -1,0 +1,44 @@
+---
+// Privacy notice banner. Shown until dismissed; reopened from the footer's
+// "Privacy notice" button. The site sets no tracking cookies, so this informs
+// rather than asks for consent. Dismissal is remembered in localStorage.
+---
+<aside id="privacy-notice" class="notice-bar" role="region" aria-label="Privacy notice" hidden>
+  <div class="inner">
+    <svg class="sun" aria-hidden="true" viewBox="0 0 48 48" width="48" height="48">
+      <ellipse cx="24" cy="30" rx="22" ry="7" fill="none" stroke="var(--teal)" stroke-width="1.5" />
+      <path d="M10 30a14 14 0 0 1 28 0z" fill="var(--sun)" />
+      <rect class="sh s1" x="9" y="24" width="30" height="2" fill="var(--night)" />
+      <rect class="sh s2" x="9" y="27.5" width="30" height="2" fill="var(--night)" />
+    </svg>
+    <p>
+      <strong>No tracking here.</strong> This site uses no analytics or advertising cookies, and hosts its own fonts.{' '}
+      <a href="/legal/privacy/">Privacy policy</a> · <a href="/legal/cookies/">Cookie policy</a>
+    </p>
+    <button type="button" class="btn btn-sun ok" data-notice-close>Got it</button>
+  </div>
+</aside>
+
+<script>
+  const KEY = 'ms-privacy-notice-dismissed';
+  const bar = document.getElementById('privacy-notice');
+  const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const write = (v: boolean) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch { /* storage blocked */ } };
+  const show = () => { if (bar) { bar.hidden = false; bar.querySelector<HTMLButtonElement>('[data-notice-close]')?.focus({ preventScroll: true }); } };
+  const hide = () => { if (bar) bar.hidden = true; };
+
+  if (!read() && bar) bar.hidden = false;
+  document.querySelector('[data-notice-close]')?.addEventListener('click', () => { write(true); hide(); });
+  document.querySelectorAll('[data-notice-open]').forEach((el) => el.addEventListener('click', () => { write(false); show(); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar && !bar.hidden) { write(true); hide(); } });
+</script>
+
+<style>
+  .notice-bar { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
+  .notice-bar[hidden] { display: none; }
+  .inner { pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; max-width: 880px; background: var(--night); color: var(--on-night); border: var(--stroke-bold) solid var(--sun); border-radius: var(--radius-arc) 0 var(--radius-arc) 0; padding: 16px 24px; box-shadow: 6px 6px 0 var(--orange); }
+  .sun { flex: 0 0 auto; }
+  p { flex: 1 1 320px; font-size: 15px; line-height: 1.5; }
+  a { color: var(--link-on-night); }
+  .ok { min-height: 44px; padding: 0 24px; border: 0; cursor: pointer; }
+</style>
