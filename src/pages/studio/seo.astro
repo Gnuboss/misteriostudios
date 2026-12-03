@@ -3,6 +3,13 @@ import ServicePage from '../../layouts/ServicePage.astro';
 import { serviceSchema } from '../../data/schema';
 import { prices, usd } from '../../data/site';
 
+const phases = [
+  { when: 'Setup month', title: 'Onboard and measure', body: 'Access and onboarding, tracking checked end to end, full audits run, and your baseline recorded. Anything blocking tracking or audits is fixed first.', color: 'var(--paper)' },
+  { when: 'Days 1–30', title: 'Fix', body: 'Technical issues and quick wins from the audit, plus your Google Business Profile.', color: 'var(--orange)' },
+  { when: 'Days 31–60', title: 'Build', body: 'Content and local visibility for the searches your customers make.', color: 'var(--teal)' },
+  { when: 'Days 61–90', title: 'Grow', body: 'Authority building and conversion improvements, then a review of results against the baseline.', color: 'var(--sun)' },
+];
+
 const faq = [
   { q: 'How long until SEO shows results?', a: 'SEO runs on our 90-day blueprint, after a setup month. In the setup month we onboard you, confirm all tracking works, run the audits and measure your baseline, fixing anything that blocks them. The 90-day blueprint then starts, so every result is measured against a clean starting point.' },
   { q: 'Do you guarantee rankings?', a: 'No honest SEO can. We commit to the work, report on it monthly and show you the leads it brings in.' },
@@ -30,4 +37,31 @@ const faq = [
     </div>
     <div class="container mt-3"><p class="muted">Need strategy for a larger or regulated business? See <a href="https://bronson.co.za">Growth OS on bronson.co.za</a>.</p></div>
   </section>
+  <section class="section band">
+    <div class="container stack-lg">
+      <div class="stack">
+        <span class="eyebrow">How it runs</span>
+        <h2 class="h-lg">A setup month, then the 90-day blueprint</h2>
+        <p class="muted measure">We measure before we change anything, so every result is compared with a clean, trustworthy baseline.</p>
+      </div>
+      <ol class="timeline">
+        {phases.map((ph) => (
+          <li class="phase">
+            <span class="dot" style={`background:${ph.color}`} aria-hidden="true"></span>
+            <span class="eyebrow">{ph.when}</span>
+            <h3>{ph.title}</h3>
+            <p class="muted">{ph.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 </ServicePage>
+
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); position: relative; }
+  .phase { position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 40px; }
+  .phase::before { content: ''; position: absolute; top: 11px; left: 0; right: -24px; border-top: 1.5px solid var(--teal-deep); }
+  .phase:last-child::before { right: 0; }
+  .dot { position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--ink); }
+</style>
