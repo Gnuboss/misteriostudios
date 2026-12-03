@@ -7,7 +7,7 @@ import { site } from '../../data/site';
   <PageHero eyebrow="Legal" title="Supplier information" lead="The details South Africa's Electronic Communications and Transactions Act (section 43) asks a supplier to show. We show them for every client, wherever they are." />
   <section class="section" style="padding-top: 0">
     <div class="container prose">
-      <p class="notice"><strong>Draft.</strong> To be checked by an attorney before launch. Items marked [to confirm] still need details.</p>
+      <p class="notice"><strong>Draft.</strong> To be checked by an attorney before launch. </p>
       <div class="table-wrap">
         <table class="data">
           <tbody>
@@ -21,7 +21,7 @@ import { site } from '../../data/site';
             <tr><th>Payment methods</th><td>{site.paymentMethods.join(', ')}. Invoices are issued in USD.</td></tr>
             <tr><th>Terms</th><td><a href="/legal/service-terms/">Client service agreement</a>, <a href="/legal/payments-refunds/">payments, cancellations and refunds</a></td></tr>
             <tr><th>Privacy</th><td><a href="/legal/privacy/">Privacy policy</a></td></tr>
-            <tr><th>Complaints</th><td>Email us first. [Response time and escalation route to confirm]</td></tr>
+            <tr><th>Complaints and support</th><td>Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> with the details of your complaint or support request.</td></tr>
           </tbody>
         </table>
       </div>

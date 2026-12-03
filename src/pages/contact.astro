@@ -7,6 +7,7 @@ import { site } from '../data/site';
 <Base title="Contact | Misterio Studio" description="Talk to Misterio Studio about a brand, a website, Care or SEO. We reply within two business days.">
   <PageHero eyebrow="Contact" title="Say hello" lead={`Based in ${site.address.locality}, Costa Rica (UTC−6), working with clients in South Africa and worldwide.`}>
     <p class="muted">Call <a href={site.phoneHref}>{site.phone}</a>, message us on <a href={site.whatsapp} rel="noopener">WhatsApp</a>, email <a href={`mailto:${site.email}`}>{site.email}</a>, or use the form below.</p>
+    <p class="muted">Already a client? Support requests go to <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>
     <p class="muted">Ready for a full audit? <a href="/start/">Book the Roadmap</a> instead.</p>
   </PageHero>
   <section class="section" style="padding-top: 0">

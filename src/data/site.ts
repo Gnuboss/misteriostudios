@@ -17,6 +17,8 @@ export const site = {
   },
   // Enquiries: FormSubmit emails every form post to this address.
   email: 'im@bronson.co.za',
+  // Support requests and complaints from clients.
+  supportEmail: 'support@bronson.co.za',
   phone: '+506 6182-5718',
   phoneHref: 'tel:+50661825718',
   whatsapp: 'https://wa.me/50661825718',
