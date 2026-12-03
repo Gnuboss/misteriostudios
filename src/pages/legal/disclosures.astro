@@ -17,7 +17,7 @@ import { site } from '../../data/site';
             <tr><th>Email</th><td><a href={`mailto:${site.email}`}>{site.email}</a></td></tr>
             <tr><th>Telephone</th><td><a href={site.phoneHref}>{site.phone}</a> (also <a href={site.whatsapp} rel="noopener">WhatsApp</a>)</td></tr>
             <tr><th>Website</th><td>{site.url}</td></tr>
-            <tr><th>Prices</th><td>Shown in USD on the <a href="/pricing/">pricing page</a>. Tax treatment: [to confirm]</td></tr>
+            <tr><th>Prices</th><td>Shown in USD on the <a href="/pricing/">pricing page</a>. No taxes are added: the price shown is the price invoiced.</td></tr>
             <tr><th>Payment methods</th><td>{site.paymentMethods.join(', ')}. Invoices are issued in USD.</td></tr>
             <tr><th>Terms</th><td><a href="/legal/service-terms/">Client service agreement</a>, <a href="/legal/payments-refunds/">payments, cancellations and refunds</a></td></tr>
             <tr><th>Privacy</th><td><a href="/legal/privacy/">Privacy policy</a></td></tr>
