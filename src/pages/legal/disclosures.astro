@@ -15,7 +15,7 @@ import { site } from '../../data/site';
             <tr><th>Legal status</th><td>{site.legalStatus} (no company registration number)</td></tr>
             <tr><th>Physical address</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postalCode}, {site.address.country}</td></tr>
             <tr><th>Email</th><td><a href={`mailto:${site.email}`}>{site.email}</a></td></tr>
-            <tr><th>Telephone</th><td><a href={site.phoneHref}>{site.phone}</a></td></tr>
+            <tr><th>Telephone</th><td><a href={site.phoneHref}>{site.phone}</a> (also <a href={site.whatsapp} rel="noopener">WhatsApp</a>)</td></tr>
             <tr><th>Website</th><td>{site.url}</td></tr>
             <tr><th>Prices</th><td>Shown in USD on the <a href="/pricing/">pricing page</a>. Tax treatment: [to confirm]</td></tr>
             <tr><th>Payment methods</th><td>{site.paymentMethods.join(', ')}. Invoices are issued in USD.</td></tr>

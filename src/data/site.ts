@@ -19,6 +19,7 @@ export const site = {
   email: 'im@bronson.co.za',
   phone: '+506 6182-5718',
   phoneHref: 'tel:+50661825718',
+  whatsapp: 'https://wa.me/50661825718',
   paymentMethods: ['Bank transfer', 'Wise', 'Cryptocurrency'],
   sameAs: [
     'https://bronson.co.za',

@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
       <span class="wordmark">{site.name}</span>
       <p>A studio by <a href={site.founderUrl}>{site.founder}</a>. Proven tools, future-proof websites.</p>
       <p>{site.address.locality}, {site.address.region}, {site.address.country}</p>
+      <p><a href={site.whatsapp} rel="noopener">WhatsApp {site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
     <nav aria-label="Footer">
       <a href="/studio/">Studio</a>
