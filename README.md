@@ -15,7 +15,7 @@ npm run build    # outputs to dist/
 | Path | What |
 | --- | --- |
 | `src/data/site.ts` | Business facts, nav, **all prices**, projects. Change a price here and every page follows. |
-| `src/pages/legal/*.md` | Legal pages (Markdown, drafts for attorney review) using `LegalPage.astro` |
+| `src/pages/legal/*.md` | Legal pages (Markdown) using `LegalPage.astro` |
 | `src/styles/global.css` | Design tokens (mirrors the Misterio Studio design system) and the orbit/shimmer animations |
 | `src/components/` | Header, footer, orbit hero, pricing cards, project cards, FAQ, Roadmap CTA, enquiry form |
 | `src/layouts/` | `Base.astro` (head, SEO, JSON-LD), `ServicePage.astro` (service page shell), `LegalPage.astro` |
@@ -35,7 +35,7 @@ Fonts (Righteous, Space Grotesk, Space Mono) are self-hosted via Fontsource, so 
 - [ ] Click FormSubmit's activation email (sent to im@bronson.co.za after the first form post).
 - [ ] Replace the colour blocks in `ProjectCards.astro` with screenshots of each site.
 - [ ] Confirm build timelines in the FAQs (branding, websites, WordPress page).
-- [ ] Attorney review of `src/pages/legal/*.md`. They are noindexed and kept out of the XML sitemap until then: once approved, remove `noindex` in `LegalPage.astro` and the filter in `astro.config.mjs`. Check the draft defaults (14-day late payment, 12-month enquiry retention, liability cap, deposit terms).
+- [ ] Have an attorney review `src/pages/legal/*.md` when convenient. Check the defaults (14-day late payment, 12-month enquiry retention, liability cap, deposit terms).
 - [ ] Add the Notes collection when the first note is ready.
 
 ## Sitemaps

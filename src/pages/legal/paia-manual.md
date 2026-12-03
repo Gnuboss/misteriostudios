@@ -3,7 +3,6 @@ layout: ../../layouts/LegalPage.astro
 title: PAIA manual
 summary: Manual prepared in terms of section 51 of South Africa's Promotion of Access to Information Act 2 of 2000 (PAIA), as amended, for Misterio Studio.
 updated: 3 December 2026
-draft: false
 ---
 
 **Date of compilation:** 3 December 2026. **Date of revision:** 3 December 2026.
