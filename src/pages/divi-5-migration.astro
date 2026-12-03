@@ -1,0 +1,52 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { serviceSchema } from '../data/schema';
+import { prices, usd } from '../data/site';
+
+const faq = [
+  { q: 'Will my design change?', a: 'Only if you want it to. We can rebuild your current design faithfully on Divi 5, or use the move as a chance to refresh it.' },
+  { q: 'Will I lose my Google rankings?', a: 'We keep your URLs, titles, meta descriptions and schema, set up redirects for anything that changes, and check Search Console after launch.' },
+  { q: 'How long does a Divi 5 migration take?', a: 'It depends on the number of pages and custom layouts. We give you a fixed timeline after the audit.' },
+  { q: 'Do I need a new Divi licence?', a: 'You need an active Elegant Themes licence to receive Divi 5 updates. We check yours during the audit.' },
+];
+---
+<ServicePage
+  title="Divi 5 Migration Service | Misterio Studio"
+  description="We move Divi 4 WordPress sites to Divi 5: audit, rebuild, keep your URLs and rankings, then look after the site on Care."
+  eyebrow="Divi 5 migration"
+  heading="Divi 5 migration, done properly"
+  lead="Divi 5 is built on a new system, so a Divi 4 site has to be rebuilt rather than switched over. We audit your site, rebuild it on Divi 5, protect your rankings, then keep it updated on Care."
+  path="/divi-5-migration/"
+  crumb="Divi 5 migration"
+  {faq}
+  schema={[serviceSchema('Divi 5 migration', 'Rebuilding Divi 4 WordPress sites on Divi 5 while preserving URLs and rankings.')]}
+>
+  <div slot="hero-actions" class="btn-row">
+    <a class="btn btn-primary" href="/start/">Start with a migration audit</a>
+  </div>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container stack-lg">
+      <h2 class="h-lg">How the migration works</h2>
+      <ol class="steps">
+        <li><strong>Audit.</strong> Pages, layouts, plugins, SEO and your Divi licence.</li>
+        <li><strong>Rebuild on Divi 5.</strong> On a staging copy, so your live site keeps running.</li>
+        <li><strong>Protect rankings.</strong> URLs, metadata and schema kept; redirects for anything that moves.</li>
+        <li><strong>Speed and checks.</strong> Core Web Vitals, forms, mobile and accessibility.</li>
+        <li><strong>Launch and Care.</strong> We switch over, watch Search Console, then look after the site.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container stack">
+      <h2 class="h-lg">Price</h2>
+      {/* TODO: set fixed migration prices by site size */}
+      <p class="muted">Fixed price by site size, quoted after the audit. [Prices to confirm.] Migrations that stay on WordPress Care ({usd(prices.care.wp)}/month) get the on-Care discount.</p>
+    </div>
+  </section>
+</ServicePage>
+
+<style>
+  .steps { padding-left: 1.4em; display: grid; gap: 12px; max-width: 720px; }
+</style>

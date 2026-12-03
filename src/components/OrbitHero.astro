@@ -1,0 +1,53 @@
+---
+import Header from './Header.astro';
+import { prices, usd } from '../data/site';
+---
+<section class="night hero">
+  <svg class="orbits" aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+    <ellipse cx="720" cy="300" rx="640" ry="220" fill="none" stroke="var(--teal)" stroke-width="1.5" />
+    <ellipse cx="720" cy="300" rx="420" ry="120" fill="none" stroke="var(--teal)" stroke-width="1.5" />
+    <path d="M570 300 A150 150 0 0 1 870 300 Z" fill="var(--sun)" />
+    <path d="M610 300 A110 110 0 0 1 830 300 Z" fill="var(--orange)" />
+    <g transform="translate(720 300) scale(1 0.285714)">
+      <g class="orb ob"><g transform="translate(420 0)"><g class="orb obc"><g transform="scale(1 3.5)">
+        <circle r="34" fill="var(--orange)" />
+        <text x="46" y="5" fill="var(--on-night)" font-family="Space Mono, monospace" font-weight="700" class="lbl" font-size="12" letter-spacing="1.4">01 · BUILD</text>
+      </g></g></g></g>
+    </g>
+    <g transform="translate(720 300) scale(1 0.34375)">
+      <g class="orb oc"><g transform="translate(640 0)"><g class="orb occ"><g transform="scale(1 2.909091)">
+        <circle r="28" fill="var(--teal)" />
+        <text x="40" y="5" fill="var(--on-night)" font-family="Space Mono, monospace" font-weight="700" class="lbl" font-size="12" letter-spacing="1.4">02 · CARE</text>
+      </g></g></g></g>
+      <g class="orb og"><g transform="translate(640 0)"><g class="orb ogc"><g transform="scale(1 2.909091)">
+        <circle r="40" fill="var(--on-night)" />
+        <circle r="56" fill="none" stroke="var(--on-night)" stroke-width="3" />
+        <text x="0" y="-73" text-anchor="middle" fill="var(--on-night)" font-family="Space Mono, monospace" font-weight="700" class="lbl" font-size="12" letter-spacing="1.4">03 · GROW</text>
+      </g></g></g></g>
+    </g>
+  </svg>
+  <Header dark />
+  <div class="copy">
+    <span class="eyebrow">Misterio Studio · Branding · Websites · SEO</span>
+    <h1 class="h-xl">Build it. Care for it. Watch it grow.</h1>
+    <p class="lead muted">One studio for your brand, your WordPress or Astro site, and the hosting, updates and SEO that keep it climbing.</p>
+    <div class="btn-row center">
+      <a class="btn btn-sun" href="/start/">Get your {usd(prices.roadmap)} Roadmap</a>
+      <a class="btn btn-outline" href="/pricing/">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-bottom: 300px; }
+  .orbits { position: absolute; left: 0; bottom: 0; width: 100%; height: 300px; }
+  .copy { position: relative; max-width: 1000px; margin: 0 auto; padding: 40px 32px 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .copy p { max-width: 620px; }
+  .center { justify-content: center; }
+  /* Phones: show the whole orbit system instead of a centre crop, with labels scaled up to stay readable. */
+  @media (max-width: 760px) {
+    .hero { padding-bottom: calc(100vw / 4.8 + 32px); }
+    .orbits { height: calc(100vw / 4.8); }
+    .orbits :global(.lbl) { font-size: 34px; letter-spacing: 2px; }
+  }
+</style>

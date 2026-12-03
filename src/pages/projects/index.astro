@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
+import RoadmapCTA from '../../components/RoadmapCTA.astro';
+---
+<Base title="Projects | Misterio Studio" description="Websites built and looked after by Misterio Studio, on WordPress + Divi and Astro.">
+  <PageHero eyebrow="Projects" title="Work from the studio" lead="Sites we've built and still look after. Full case studies are on the way." />
+  <section class="section" style="padding-top: 0">
+    <div class="container"><ProjectCards /></div>
+  </section>
+  <RoadmapCTA />
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RoadmapCTA from '../components/RoadmapCTA.astro';
+import { site } from '../data/site';
+import { breadcrumb } from '../data/schema';
+
+const person = {
+  '@type': 'Person',
+  name: site.founder,
+  url: site.founderUrl,
+  jobTitle: 'Growth Architect',
+  worksFor: { '@id': `${site.url}/#organization` },
+  sameAs: ['https://bronson.co.za', 'https://www.linkedin.com/in/bronsonharrington/'],
+};
+---
+<Base
+  title="About | Misterio Studio"
+  description="Misterio Studio is the design and web studio of Bronson Harrington, a South African growth strategist with 25+ years in search, based in Costa Rica."
+  schema={[person, breadcrumb([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}
+>
+  <PageHero eyebrow="About" title="Proven tools, future-proof websites" lead="Misterio is retro-futurist in the truest sense: we blend tools that have earned their keep with the newest ones that make sites faster and easier to find." />
+  <section class="section" style="padding-top: 0">
+    <div class="container prose">
+      <p>Misterio Studio is run by {site.founder}, a South African growth strategist with more than 25 years in search, working from Santa Ana, Costa Rica.</p>
+      <p>That means WordPress and classic SEO fundamentals where they still win, and Astro, Divi 5 and AI-search optimisation where the new tools do better. The look is yours to choose; the build underneath is always fast, accessible and ready to rank.</p>
+      <p>Misterio is also the umbrella for Bronson's wider creative work. For strategy work with larger or regulated businesses, see <a href={site.founderUrl}>bronson.co.za</a>.</p>
+    </div>
+  </section>
+  <RoadmapCTA />
+</Base>

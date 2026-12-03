@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact | Misterio Studio" description="Talk to Misterio Studio about a brand, a website, Care or SEO. We reply within two business days.">
+  <PageHero eyebrow="Contact" title="Say hello" lead={`Based in ${site.address.locality}, Costa Rica (UTC−6), working with clients in South Africa and worldwide.`}>
+    <p class="muted">Ready for a full audit? <a href="/start/">Book the Roadmap</a> instead.</p>
+  </PageHero>
+  <section class="section" style="padding-top: 0">
+    <div class="container"><EnquiryForm subject="New enquiry from misterio.bronson.co.za" /></div>
+  </section>
+</Base>

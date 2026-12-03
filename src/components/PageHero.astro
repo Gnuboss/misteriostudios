@@ -1,0 +1,31 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <div class="inner">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 class="h-xl">{title}</h1>
+      {lead && <p class="lead muted">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+  <svg class="rings" aria-hidden="true" viewBox="0 0 400 400">
+    <circle cx="400" cy="0" r="360" fill="none" stroke="var(--teal)" stroke-width="1.5" />
+    <circle cx="400" cy="0" r="250" fill="none" stroke="var(--teal)" stroke-width="1.5" />
+    <circle cx="400" cy="0" r="120" fill="var(--orange)" />
+  </svg>
+</section>
+
+<style>
+  .page-hero { position: relative; overflow: hidden; padding: 48px 0 80px; }
+  .inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; max-width: 860px; }
+  .lead { max-width: 640px; }
+  .rings { position: absolute; right: 0; top: 0; width: min(40vw, 400px); height: auto; }
+  @media (max-width: 760px) { .rings { opacity: 0.35; } }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PricingCards from '../components/PricingCards.astro';
+import Faq from '../components/Faq.astro';
+import RoadmapCTA from '../components/RoadmapCTA.astro';
+import { prices, usd } from '../data/site';
+import { faqSchema, breadcrumb } from '../data/schema';
+
+const builds = [
+  ['Website & Growth Roadmap', usd(prices.roadmap), '—', 'Credited against any build'],
+  ['Brand Starter', usd(prices.brandStarter), '—', 'Logo, palette, type, brand sheet'],
+  ['Brand Identity Kit', usd(prices.brandKit), '—', 'Full guidelines, templates, icons'],
+  ['Landing page', usd(prices.landing.standalone), usd(prices.landing.onCare), 'One conversion-focused page'],
+  ['Website Starter (Astro)', usd(prices.astroStarter.standalone), usd(prices.astroStarter.onCare), 'Up to 5 pages'],
+  ['Website Pro (Astro)', usd(prices.astroPro.standalone), usd(prices.astroPro.onCare), 'Up to 12 pages + blog'],
+  ['Website Starter (WordPress + Divi 5)', usd(prices.wpStarter.standalone), usd(prices.wpStarter.onCare), 'Up to 5 editable pages'],
+  ['Website Pro (WordPress + Divi 5)', usd(prices.wpPro.standalone), usd(prices.wpPro.onCare), 'Up to 12 pages + blog'],
+];
+const faq = [
+  { q: 'Are prices in US dollars?', a: 'Yes. All prices are in USD.' },
+  { q: 'What does "upfront on Care" mean?', a: 'If we look after the site afterwards, you pay a lower build fee and a monthly Care plan with a 12-month minimum.' },
+  { q: 'Is there a discount for paying yearly?', a: 'Yes. Pay for 10 months and get 12 on any monthly plan.' },
+  { q: 'What if I want to manage the site myself?', a: `That's fine. A handover package costs ${usd(prices.handover)}, and later changes are billed at ${usd(prices.hourly)}/hour.` },
+];
+---
+<Base
+  title="Pricing | Misterio Studio"
+  description="Transparent USD pricing for branding, websites, landing pages, Care and SEO, with lower build fees when we look after your site."
+  schema={[faqSchema(faq), breadcrumb([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing/' }])]}
+>
+  <PageHero eyebrow="Pricing · USD" title="Clear prices, no surprises" lead="Build once, then pick how much looking after you want. Every build costs less when it stays on Care." />
+  <section class="section band">
+    <div class="container stack-lg">
+      <h2 class="h-lg">Monthly plans</h2>
+      <PricingCards />
+      <p class="muted">Website as a Service: an Astro site plus Care for {usd(prices.waas.astro)}/month (WordPress {usd(prices.waas.wp)}), {prices.waas.termMonths}-month term, {usd(prices.waas.setup)} setup. Design subscription: {usd(prices.designSub)}/month, one request at a time, pause anytime.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container stack-lg">
+      <h2 class="h-lg">Builds and projects</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Offer</th><th>Standalone</th><th>Upfront on Care</th><th>Notes</th></tr></thead>
+          <tbody>{builds.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <Faq items={faq} />
+  <RoadmapCTA />
+</Base>

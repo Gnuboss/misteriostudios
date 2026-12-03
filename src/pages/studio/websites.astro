@@ -1,0 +1,59 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { serviceSchema } from '../../data/schema';
+import { prices, usd } from '../../data/site';
+
+const packages = [
+  { name: 'Website Starter (Astro)', p: prices.astroStarter, inc: 'Up to 5 pages, SEO foundations, schema, forms, analytics' },
+  { name: 'Website Pro (Astro)', p: prices.astroPro, inc: 'Up to 12 pages plus Notes/blog, content migration, advanced schema' },
+  { name: 'Website Starter (WordPress + Divi 5)', p: prices.wpStarter, inc: 'Up to 5 pages you can edit yourself, SEO setup, training video' },
+  { name: 'Website Pro (WordPress + Divi 5)', p: prices.wpPro, inc: 'Up to 12 pages plus blog, migration, performance tuning, training' },
+];
+const faq = [
+  { q: 'Should I choose WordPress or Astro?', a: 'Choose WordPress + Divi 5 if you want to edit pages yourself. Choose Astro if you want the fastest, lowest-maintenance site and are happy for us to make changes.' },
+  { q: 'Why is the price lower on Care?', a: 'When we look after the site afterwards, we spread part of the build cost over the Care plan, with a 12-month minimum.' },
+  { q: 'Do I own my website?', a: 'Yes. A standalone build is yours on final payment. On Care or Website as a Service, ownership terms are set out in the client service agreement.' },
+];
+---
+<ServicePage
+  title="Website Design: WordPress and Astro | Misterio Studio"
+  description={`Custom websites on WordPress + Divi 5 or Astro from ${usd(prices.astroStarter.standalone)}, or ${usd(prices.astroStarter.onCare)} upfront when we look after it.`}
+  eyebrow="Studio · Websites"
+  heading="Websites that look like nobody else's and actually rank"
+  lead="One question picks your platform: do you want to edit it yourself?"
+  path="/studio/websites/"
+  crumb="Websites"
+  {faq}
+  schema={[serviceSchema('Website design and development', 'Custom WordPress + Divi 5 and Astro websites for small businesses.', packages.map((k) => ({ name: k.name, price: k.p.standalone })))]}
+>
+  <section class="section" style="padding-top: 0">
+    <div class="container grid">
+      <div class="card stack">
+        <span class="eyebrow">I want to edit it myself</span>
+        <h2 class="h-md">WordPress + Divi 5</h2>
+        <p class="muted">A visual editor you can use without code, plugins for almost anything, and a platform millions of businesses already know.</p>
+      </div>
+      <div class="card stack">
+        <span class="eyebrow">I want it fast and hands-off</span>
+        <h2 class="h-md">Astro</h2>
+        <p class="muted">Static pages that load almost instantly, nothing to patch, and very little that can break. We make the changes for you.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="container stack-lg">
+      <h2 class="h-lg">Packages</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Package</th><th>Standalone</th><th>Upfront on Care</th><th>Includes</th></tr></thead>
+          <tbody>
+            {packages.map((k) => (
+              <tr><td><strong>{k.name}</strong></td><td>{usd(k.p.standalone)}</td><td>{usd(k.p.onCare)}</td><td>{k.inc}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">No budget for a build upfront? <strong>Website as a Service</strong>: an Astro Starter site plus Care for {usd(prices.waas.astro)}/month over {prices.waas.termMonths} months, with a {usd(prices.waas.setup)} setup fee.</p>
+    </div>
+  </section>
+</ServicePage>

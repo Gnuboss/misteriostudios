@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { legalPages } from '../../data/site';
+---
+<Base title="Legal | Misterio Studio" description="Terms, privacy, cookies, supplier information, PAIA manual, payments and accessibility for Misterio Studio.">
+  <PageHero eyebrow="Legal" title="Policies and terms" lead="Everything about how we work, what we collect and your rights, in one place." />
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <ul class="list">
+        {legalPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 19px; }
+</style>

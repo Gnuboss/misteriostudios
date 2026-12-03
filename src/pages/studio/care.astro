@@ -1,0 +1,48 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { serviceSchema } from '../../data/schema';
+import { prices, usd } from '../../data/site';
+
+const faq = [
+  { q: 'What is the minimum term?', a: 'Care is month to month on its own. When a build is discounted for Care, the minimum is 12 months.' },
+  { q: 'Can you look after a site you did not build?', a: 'Yes. We start with an audit, fix anything urgent, then move it onto Care.' },
+  { q: 'What if I leave?', a: `You can take your site with you. A handover package (${usd(prices.handover)}) covers documentation, transfer and a training call.` },
+];
+---
+<ServicePage
+  title="Website Care Plans: Hosting, Updates and Edits | Misterio Studio"
+  description={`Website care from ${usd(prices.care.astro)}/month: hosting, updates, backups, security, uptime and edits with a 48-hour turnaround.`}
+  eyebrow="Studio · Care"
+  heading="We host it, update it and keep it fast"
+  lead="Your site stays secure, backed up and up to date, and changes happen in 48 hours instead of weeks."
+  path="/studio/care/"
+  crumb="Care"
+  {faq}
+  schema={[serviceSchema('Website care and management', 'Hosting, updates, backups, security, uptime monitoring and edits.', [
+    { name: 'Care (Astro)', price: prices.care.astro },
+    { name: 'Care (WordPress)', price: prices.care.wp },
+  ])]}
+>
+  <section class="section" style="padding-top: 0">
+    <div class="container grid">
+      <div class="card stack"><h3>Every Care plan includes</h3><ul class="muted"><li>Hosting and SSL</li><li>Core, theme and plugin updates</li><li>Backups and security monitoring</li><li>Uptime monitoring</li><li>1 hour of edits a month</li><li>Monthly health report</li></ul></div>
+      <div class="card stack"><h3>Price</h3><p class="muted">Astro sites {usd(prices.care.astro)}/month. WordPress sites {usd(prices.care.wp)}/month, because plugins and updates take more looking after.</p><p class="muted"><a href="/website-care-plan-cost/">What should a care plan cost?</a></p></div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="container stack-lg">
+      <h2 class="h-lg">Managed vs unmanaged</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th></th><th>On Care</th><th>Self-managed</th></tr></thead>
+          <tbody>
+            <tr><td>Change requests</td><td>Included hour, then priority</td><td>{usd(prices.hourly)}/hour</td></tr>
+            <tr><td>Turnaround</td><td>48 hours</td><td>About 5 business days</td></tr>
+            <tr><td>Updates and backups</td><td>Done for you</td><td>Your responsibility</td></tr>
+            <tr><td>Handover</td><td>Not needed</td><td>{usd(prices.handover)} once</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</ServicePage>

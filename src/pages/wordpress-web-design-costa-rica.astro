@@ -1,0 +1,72 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import { serviceSchema } from '../data/schema';
+import { prices, usd, site } from '../data/site';
+
+const faq = [
+  { q: 'Why WordPress and not a site builder?', a: 'WordPress gives you full ownership of your site and content, a huge plugin ecosystem, and no lock-in to one company. With Divi 5 you still get a visual editor that is easy to use.' },
+  { q: 'Can I edit the site myself?', a: 'Yes. Every WordPress build uses Divi 5 and comes with a training video, so you can update text, images and pages without code.' },
+  { q: 'How long does a WordPress build take?', a: 'A five-page Starter site usually takes three to five weeks once we have your content. Larger sites take longer and are scoped in the Roadmap.' },
+  { q: 'Do you work with clients outside Costa Rica?', a: 'Yes. The studio is based in Santa Ana, Costa Rica, and works with clients in South Africa and worldwide. Prices are in USD.' },
+  { q: 'How much does a WordPress website cost?', a: `A five-page WordPress + Divi 5 site costs ${usd(prices.wpStarter.standalone)}, or ${usd(prices.wpStarter.onCare)} upfront when we look after it on Care from ${usd(prices.care.wp)}/month.` },
+];
+---
+<ServicePage
+  title="WordPress Web Design Studio in Costa Rica | Misterio Studio"
+  description={`A design-led WordPress web design studio in Santa Ana, Costa Rica. Custom WordPress + Divi 5 sites you can edit, from ${usd(prices.wpStarter.standalone)}, with Care after launch.`}
+  eyebrow="WordPress web design · Costa Rica"
+  heading="WordPress web design, built and looked after"
+  lead={`Misterio Studio is a WordPress web design studio in Santa Ana, Costa Rica, run by ${site.founder}. We design custom WordPress + Divi 5 sites you can edit yourself, with SEO built in from day one, then host, update and grow them on Care.`}
+  path="/wordpress-web-design-costa-rica/"
+  crumb="WordPress web design"
+  {faq}
+  schema={[serviceSchema('WordPress web design', 'Custom WordPress + Divi 5 website design and development with ongoing care.', [
+    { name: 'Website Starter (WordPress + Divi 5)', price: prices.wpStarter.standalone },
+    { name: 'Website Pro (WordPress + Divi 5)', price: prices.wpPro.standalone },
+  ])]}
+>
+  <div slot="hero-actions" class="btn-row">
+    <a class="btn btn-primary" href="/start/">Get your {usd(prices.roadmap)} Roadmap</a>
+    <a class="btn btn-outline" href="/pricing/">See pricing</a>
+  </div>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container stack-lg">
+      <div class="stack">
+        <span class="eyebrow">Your style, not a template</span>
+        <h2 class="h-lg">Designed around your business</h2>
+        <p class="muted" style="max-width: 680px">No two of our sites look alike. Retro-futurist, clean and minimal, warm and editorial, or bold and playful: we design from your brand and your customers, then build it properly underneath.</p>
+      </div>
+      <div class="grid">
+        <div class="card stack"><h3>What's in a WordPress build</h3><ul class="muted"><li>Custom design in Divi 5</li><li>Mobile-first, accessible pages</li><li>SEO foundations and schema</li><li>Speed and Core Web Vitals checks</li><li>Forms, analytics and a training video</li></ul></div>
+        <div class="card stack"><h3>Prices</h3><p class="muted">Starter (up to 5 pages): {usd(prices.wpStarter.standalone)}, or {usd(prices.wpStarter.onCare)} upfront on Care.</p><p class="muted">Pro (up to 12 pages + blog): {usd(prices.wpPro.standalone)}, or {usd(prices.wpPro.onCare)} upfront on Care.</p></div>
+        <div class="card stack"><h3>After launch</h3><p class="muted">WordPress Care from {usd(prices.care.wp)}/month: hosting, plugin and core updates, backups, security, uptime monitoring and edits within 48 hours.</p><a href="/studio/care/">What Care covers</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container stack">
+      <span class="eyebrow">Already on Divi?</span>
+      <h2 class="h-lg">Moving to Divi 5?</h2>
+      <p class="muted" style="max-width: 680px">Divi 4 sites need rebuilding to run on Divi 5. We migrate the site, keep your URLs and rankings, then look after it.</p>
+      <a href="/divi-5-migration/"><strong>Divi 5 migration</strong></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-lg">
+      <h2 class="h-lg">Work from the studio</h2>
+      <ProjectCards />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container prose">
+      <span class="eyebrow">Who's behind it</span>
+      <h2>A search specialist who designs</h2>
+      <p>{site.founder} has spent more than 25 years in search, across regulated and competitive industries. Misterio Studio puts that experience behind every site it builds. Read more on <a href={site.founderUrl}>bronson.co.za</a>.</p>
+    </div>
+  </section>
+</ServicePage>

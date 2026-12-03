@@ -1,0 +1,29 @@
+---
+import { prices, usd } from '../data/site';
+---
+<div class="grid plans">
+  <div class="plan">
+    <h3>Care</h3>
+    <p class="price">{usd(prices.care.astro)}<span> /mo Astro</span></p>
+    <p class="muted">Hosting, updates, backups, security, uptime monitoring, 1 hour of edits. WordPress {usd(prices.care.wp)}.</p>
+  </div>
+  <div class="plan featured">
+    <h3>Care + SEO</h3>
+    <p class="price">{usd(prices.careSeo.astro)}<span> /mo Astro</span></p>
+    <p class="muted">Everything in Care plus technical SEO, Google Business Profile, 2 content pieces and a monthly report. WordPress {usd(prices.careSeo.wp)}.</p>
+  </div>
+  <div class="plan">
+    <h3>Growth Retainer</h3>
+    <p class="price">{usd(prices.growth.astro)}<span> /mo Astro</span></p>
+    <p class="muted">4 content pieces, authority building, CRO tests, quarterly strategy and a live dashboard. WordPress {usd(prices.growth.wp)}.</p>
+  </div>
+</div>
+
+<style>
+  .plans { align-items: stretch; }
+  .plan { background: var(--paper); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .featured { background: var(--night); color: var(--on-night); }
+  .featured .muted, .featured .price span { color: var(--on-night-muted); }
+  .price { font-family: var(--font-display); font-size: 44px; line-height: 1; }
+  .price span { font-family: var(--font-sans); font-size: 16px; color: var(--ink-muted); }
+</style>

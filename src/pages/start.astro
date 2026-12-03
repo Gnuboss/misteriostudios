@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { prices, usd } from '../data/site';
+import { serviceSchema } from '../data/schema';
+---
+<Base
+  title="Website & Growth Roadmap | Misterio Studio"
+  description={`A ${usd(prices.roadmap)} audit of your site, brand and search position with the right stack and a scoped quote. Credited against any build.`}
+  schema={[serviceSchema('Website & Growth Roadmap', 'Paid diagnostic: site and brand audit, SEO baseline, recommended stack and a scoped quote.', [{ name: 'Roadmap', price: prices.roadmap }])]}
+>
+  <PageHero eyebrow={`Start here · ${usd(prices.roadmap)}`} title="Your Website & Growth Roadmap" lead="Before anyone builds anything, we work out what will actually move the needle. The fee comes off any build you go ahead with." />
+  <section class="section" style="padding-top: 0">
+    <div class="container cols">
+      <div class="stack">
+        <h2 class="h-md">What you get</h2>
+        <ul class="muted">
+          <li>An audit of your current site and brand</li>
+          <li>A competitor snapshot</li>
+          <li>Your SEO baseline</li>
+          <li>A recommended stack: WordPress + Divi 5 or Astro</li>
+          <li>A scoped, fixed quote</li>
+        </ul>
+      </div>
+      <EnquiryForm subject="Roadmap request" roadmap />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+</style>

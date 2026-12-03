@@ -1,0 +1,143 @@
+/* Misterio Studio — tokens mirror the "Misterio Studio" design system (tokens.json). */
+:root {
+  --paper: #f3e9d7;
+  --paper-deep: #e8d9bd;
+  --ink: #2e282a;
+  --ink-muted: #5e5457;
+  --orange: #e4572e;
+  --orange-deep: #b83f1d;
+  --on-brand: #f3e9d7;
+  --teal: #17bebb;
+  --teal-deep: #0a6463;
+  --sun: #f2b134;
+  --on-color: #2e282a;
+  --night: #2e282a;
+  --night-deep: #141112;
+  --on-night: #f3e9d7;
+  --on-night-muted: #c7bba8;
+  --link-on-night: #5fe0dc;
+
+  --font-display: 'Righteous', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+  --space-4: 64px;
+
+  --radius-sm: 6px;
+  --radius-arc: 48px;
+  --radius-pill: 999px;
+
+  --stroke-bold: 3px;
+  --stroke-fine: 1.5px;
+
+  --max: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { color: var(--teal-deep); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+h1, h2, h3 { margin: 0; }
+h1, h2, .display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; }
+h3 { font-size: 22px; line-height: 1.3; }
+p { margin: 0; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-3); }
+.narrow { max-width: 820px; margin: 0 auto; padding: 0 var(--space-3); }
+.section { padding: 96px 0; }
+.band { background: var(--paper-deep); }
+.night { background: var(--night); color: var(--on-night); }
+.night .muted { color: var(--on-night-muted); }
+.night a:not(.btn) { color: var(--link-on-night); }
+.muted { color: var(--ink-muted); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.night .eyebrow { color: var(--on-night-muted); }
+
+.h-xl { font-size: clamp(44px, 6vw, 72px); }
+.h-lg { font-size: clamp(32px, 4vw, 48px); }
+.h-md { font-size: 36px; line-height: 1.1; }
+.lead { font-size: 19px; line-height: 1.55; }
+
+.stack > * + * { margin-top: var(--space-2); }
+.stack-lg > * + * { margin-top: var(--space-3); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 700; font-size: 17px; text-decoration: none;
+  border: var(--stroke-bold) solid transparent;
+}
+.btn-primary { background: var(--orange-deep); color: var(--on-brand); }
+.btn-primary:hover { background: var(--ink); color: var(--paper); }
+.btn-sun { background: var(--sun); color: var(--on-color); }
+.btn-sun:hover { background: var(--paper); color: var(--ink); }
+.btn-outline { border-color: var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
+.night .btn-outline { border-color: var(--on-night); color: var(--on-night); }
+.night .btn-outline:hover { background: var(--on-night); color: var(--night); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: var(--paper-deep); border-radius: 0 var(--radius-arc) 0 0; padding: var(--space-3); }
+.card-outline { border: var(--stroke-bold) solid var(--ink); border-radius: var(--radius-arc) 0 var(--radius-arc) 0; padding: 40px; }
+
+.prose { max-width: 720px; }
+.prose > * + * { margin-top: 1em; }
+.prose h2 { font-size: 32px; margin-top: 1.6em; }
+.prose h3 { margin-top: 1.4em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.4em; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.data th, table.data td { text-align: left; padding: 12px 16px; border-bottom: 1.5px solid var(--paper-deep); vertical-align: top; }
+table.data th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+.table-wrap { overflow-x: auto; }
+
+.notice { border: var(--stroke-bold) dashed var(--orange-deep); border-radius: var(--radius-sm); padding: var(--space-2); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-2); top: var(--space-2); background: var(--paper); padding: 8px 16px; z-index: 10; }
+
+/* Motion: orbiting planets and shimmering sun */
+.orb { transform-origin: 0 0; }
+.ob { transform: rotate(-140deg); animation: ob 9s ease-in-out infinite alternate; }
+.obc { transform: rotate(140deg); animation: obc 9s ease-in-out infinite alternate; }
+.oc { transform: rotate(-90deg); animation: oc 12s ease-in-out infinite alternate; }
+.occ { transform: rotate(90deg); animation: occ 12s ease-in-out infinite alternate; }
+.og { transform: rotate(-30deg); animation: og 15s ease-in-out infinite alternate; }
+.ogc { transform: rotate(30deg); animation: ogc 15s ease-in-out infinite alternate; }
+@keyframes ob { from { transform: rotate(-170deg); } to { transform: rotate(-120deg); } }
+@keyframes obc { from { transform: rotate(170deg); } to { transform: rotate(120deg); } }
+@keyframes oc { from { transform: rotate(-115deg); } to { transform: rotate(-65deg); } }
+@keyframes occ { from { transform: rotate(115deg); } to { transform: rotate(65deg); } }
+@keyframes og { from { transform: rotate(-50deg); } to { transform: rotate(-15deg); } }
+@keyframes ogc { from { transform: rotate(50deg); } to { transform: rotate(15deg); } }
+.sh { transform-box: fill-box; transform-origin: center; animation: sh 4s ease-in-out infinite alternate; }
+.s2 { animation-duration: 5.5s; animation-delay: -2s; }
+.s3 { animation-duration: 7s; animation-delay: -4s; }
+@keyframes sh { from { transform: scaleY(0.4); } to { transform: scaleY(1.5); } }
+@media (prefers-reduced-motion: reduce) { .orb, .sh { animation: none; } }

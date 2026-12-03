@@ -1,0 +1,19 @@
+# Misterio Studio
+
+> Misterio Studio is a WordPress and Astro web design studio in Santa Ana, Costa Rica, run by Bronson Harrington (sole proprietor). It designs and builds websites, then hosts, updates and grows them through monthly Care and SEO plans. Clients in Costa Rica, South Africa and worldwide. Prices in USD.
+
+## Services
+- [WordPress web design, Costa Rica](https://misterio.bronson.co.za/wordpress-web-design-costa-rica/): custom WordPress + Divi 5 sites you can edit, from $4,000 ($2,000 upfront on Care)
+- [Websites](https://misterio.bronson.co.za/studio/websites/): WordPress + Divi 5 or Astro
+- [Care](https://misterio.bronson.co.za/studio/care/): hosting, updates, backups, security and edits, from $149/month (Astro) or $249/month (WordPress)
+- [SEO](https://misterio.bronson.co.za/studio/seo/): Care + SEO from $849/month; Growth Retainer from $1,750/month
+- [Divi 5 migration](https://misterio.bronson.co.za/divi-5-migration/): rebuilding Divi 4 sites on Divi 5
+- [Branding](https://misterio.bronson.co.za/studio/branding/) and [landing pages](https://misterio.bronson.co.za/studio/landing-pages/)
+
+## Guides
+- [What does a website care plan cost?](https://misterio.bronson.co.za/website-care-plan-cost/)
+
+## About
+- [About Misterio Studio](https://misterio.bronson.co.za/about/)
+- [Pricing](https://misterio.bronson.co.za/pricing/)
+- Founder: [Bronson Harrington](https://bronson.co.za), Growth Architect, 25+ years in search

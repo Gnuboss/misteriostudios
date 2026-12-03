@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+interface Props { subject: string; roadmap?: boolean }
+const { subject, roadmap = false } = Astro.props;
+const next = new URL('/thank-you/', site.url).href;
+---
+<form class="form" action={`https://formsubmit.co/${site.email}`} method="POST">
+  <input type="hidden" name="_subject" value={subject} />
+  <input type="hidden" name="_next" value={next} />
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+  <label>Name<input name="name" required autocomplete="name" /></label>
+  <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+  <label>Website (if you have one)<input type="url" name="website" placeholder="https://" /></label>
+  {roadmap && (
+    <label>What do you need most?
+      <select name="need">
+        <option>A new website</option>
+        <option>A redesign or Divi 5 migration</option>
+        <option>Someone to look after my site</option>
+        <option>More visibility on Google</option>
+        <option>A brand</option>
+      </select>
+    </label>
+  )}
+  <label>Tell us about the project<textarea name="message" rows="5" required></textarea></label>
+  <button class="btn btn-primary" type="submit">{roadmap ? 'Request my Roadmap' : 'Send message'}</button>
+  <p class="muted small">We reply within two business days. See our <a href="/legal/privacy/">privacy policy</a>.</p>
+</form>
+
+<style>
+  .form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+  input, textarea, select { font: inherit; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); }
+  button { align-self: flex-start; border: 0; cursor: pointer; }
+  .small { font-size: 14px; }
+</style>

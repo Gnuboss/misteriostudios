@@ -1,0 +1,24 @@
+---
+import { prices, usd } from '../data/site';
+---
+<section class="night cta">
+  <svg class="sun" aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+    <path d="M520 200 A200 200 0 0 1 920 200 Z" fill="var(--sun)" />
+    <rect class="sh s1" x="500" y="128" width="440" height="6" fill="var(--night)" />
+    <rect class="sh s2" x="500" y="156" width="440" height="10" fill="var(--night)" />
+    <rect class="sh s3" x="500" y="182" width="440" height="12" fill="var(--night)" />
+  </svg>
+  <div class="narrow inner">
+    <span class="eyebrow">Start here</span>
+    <h2 class="h-lg">Get your Website &amp; Growth Roadmap</h2>
+    <p class="muted">A {usd(prices.roadmap)} audit of your site, brand and search position, with the right stack and a scoped quote. The fee comes off any build you go ahead with.</p>
+    <a class="btn btn-sun" href="/start/">Book your Roadmap</a>
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; overflow: hidden; }
+  .sun { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }
+  .inner { position: relative; padding-top: 96px; padding-bottom: 240px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .inner p { max-width: 620px; }
+</style>

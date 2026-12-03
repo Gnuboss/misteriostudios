@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div class="about">
+      <span class="wordmark">{site.name}</span>
+      <p>A studio by <a href={site.founderUrl}>{site.founder}</a>. Proven tools, future-proof websites.</p>
+      <p>{site.address.locality}, {site.address.region}, {site.address.country}</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/studio/">Studio</a>
+      <a href="/legal/terms/">Terms</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/legal/privacy/">Privacy</a>
+      <a href="/projects/">Projects</a>
+      <a href="/legal/paia-manual/">PAIA manual</a>
+      <a href="/contact/">Contact</a>
+      <a href="/legal/">All legal</a>
+    </nav>
+  </div>
+  <div class="container small">© {year} {site.founder} trading as {site.name}. Prices in USD.</div>
+</footer>
+
+<style>
+  .site-footer { background: var(--night-deep); color: var(--on-night); padding: 48px 0 32px; font-size: 14px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
+  .about { display: flex; flex-direction: column; gap: 8px; max-width: 380px; color: var(--on-night-muted); }
+  .wordmark { font-family: var(--font-display); font-size: 24px; color: var(--on-night); }
+  a { color: var(--link-on-night); }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; }
+  nav a { color: var(--on-night); }
+  .small { margin-top: 32px; color: var(--on-night-muted); }
+</style>

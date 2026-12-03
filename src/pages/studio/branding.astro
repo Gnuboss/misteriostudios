@@ -1,0 +1,40 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { serviceSchema } from '../../data/schema';
+import { prices, usd } from '../../data/site';
+
+const faq = [
+  { q: 'How long does a brand project take?', a: 'A Brand Starter usually takes two to three weeks from kickoff to final files. A full Brand Identity Kit takes four to six weeks.' },
+  { q: 'Do I own the files?', a: 'Yes. Once the project is paid you own the logo, the brand files and the rights to use them.' },
+  { q: 'Can you design in a particular style?', a: 'Yes. We work from your business and your audience, not a house style. Retro-futurist, minimal, playful or classic are all on the table.' },
+];
+---
+<ServicePage
+  title="Branding and Graphic Design | Misterio Studio"
+  description={`Logos, brand kits and graphic design from ${usd(prices.brandStarter)}. A brand people remember, delivered as files you own.`}
+  eyebrow="Studio · Branding"
+  heading="A brand people remember"
+  lead="Logo, palette, type and the templates to use them, so every page, post and invoice looks like it came from the same place."
+  path="/studio/branding/"
+  crumb="Branding"
+  {faq}
+  schema={[serviceSchema('Branding and graphic design', 'Logo, brand identity and graphic design for small businesses.', [
+    { name: 'Brand Starter', price: prices.brandStarter },
+    { name: 'Brand Identity Kit', price: prices.brandKit },
+  ])]}
+>
+  <section class="section" style="padding-top: 0">
+    <div class="container grid">
+      <div class="card stack">
+        <span class="eyebrow">From {usd(prices.brandStarter)}</span>
+        <h2 class="h-md">Brand Starter</h2>
+        <ul class="muted"><li>Logo and variations</li><li>Colour palette and type pairing</li><li>One-page brand sheet</li></ul>
+      </div>
+      <div class="card stack">
+        <span class="eyebrow">From {usd(prices.brandKit)}</span>
+        <h2 class="h-md">Brand Identity Kit</h2>
+        <ul class="muted"><li>Everything in Starter</li><li>Full brand guidelines</li><li>Social templates, stationery and an icon set</li></ul>
+      </div>
+    </div>
+  </section>
+</ServicePage>

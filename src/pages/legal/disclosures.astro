@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../data/site';
+---
+<Base title="Supplier information | Misterio Studio" description="Supplier information for clients, as required by section 43 of South Africa's Electronic Communications and Transactions Act.">
+  <PageHero eyebrow="Legal" title="Supplier information" lead="The details South Africa's Electronic Communications and Transactions Act (section 43) asks a supplier to show. We show them for every client, wherever they are." />
+  <section class="section" style="padding-top: 0">
+    <div class="container prose">
+      <p class="notice"><strong>Draft.</strong> To be checked by an attorney before launch. Items marked [to confirm] still need details.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <tbody>
+            <tr><th>Full name</th><td>{site.founder}, trading as {site.name}</td></tr>
+            <tr><th>Legal status</th><td>{site.legalStatus} (no company registration number)</td></tr>
+            <tr><th>Physical address</th><td>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postalCode}, {site.address.country}</td></tr>
+            <tr><th>Email</th><td>{site.email} [to confirm]</td></tr>
+            <tr><th>Telephone</th><td>[to confirm]</td></tr>
+            <tr><th>Website</th><td>{site.url}</td></tr>
+            <tr><th>Prices</th><td>Shown in USD on the <a href="/pricing/">pricing page</a>. Tax treatment: [to confirm]</td></tr>
+            <tr><th>Payment methods</th><td>[to confirm]</td></tr>
+            <tr><th>Terms</th><td><a href="/legal/service-terms/">Client service agreement</a>, <a href="/legal/payments-refunds/">payments, cancellations and refunds</a></td></tr>
+            <tr><th>Privacy</th><td><a href="/legal/privacy/">Privacy policy</a></td></tr>
+            <tr><th>Complaints</th><td>Email us first. [Response time and escalation route to confirm]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { serviceSchema } from '../../data/schema';
+import { prices, usd } from '../../data/site';
+
+const faq = [
+  { q: 'How long until SEO shows results?', a: 'Technical fixes can show within weeks; content and authority usually take three to six months to build momentum.' },
+  { q: 'Do you guarantee rankings?', a: 'No honest SEO can. We commit to the work, report on it monthly and show you the leads it brings in.' },
+  { q: 'Do you optimise for AI search too?', a: 'Yes. Pages are structured so AI Overviews and chat assistants can quote them: clear answers, schema and named expertise.' },
+];
+---
+<ServicePage
+  title="SEO for Small Businesses | Misterio Studio"
+  description={`SEO from ${usd(prices.careSeo.astro)}/month: technical SEO, Google Business Profile, content and authority, backed by 25+ years of search work.`}
+  eyebrow="Studio · SEO"
+  heading="SEO that brings in calls"
+  lead="Technical foundations, local visibility, content and authority, reported in a live dashboard so you see what it brings in."
+  path="/studio/seo/"
+  crumb="SEO"
+  {faq}
+  schema={[serviceSchema('Search engine optimisation', 'Technical SEO, local SEO, content and authority building for small businesses.', [
+    { name: 'Care + SEO (Astro)', price: prices.careSeo.astro },
+    { name: 'Growth Retainer (Astro)', price: prices.growth.astro },
+  ])]}
+>
+  <section class="section" style="padding-top: 0">
+    <div class="container grid">
+      <div class="card stack"><span class="eyebrow">{usd(prices.careSeo.astro)}/mo</span><h2 class="h-md">Care + SEO</h2><p class="muted">Care plus technical SEO, Google Business Profile management, two content pieces a month and a monthly report.</p></div>
+      <div class="card stack"><span class="eyebrow">{usd(prices.growth.astro)}/mo</span><h2 class="h-md">Growth Retainer</h2><p class="muted">Four content pieces a month, authority building, conversion tests, quarterly strategy and a live dashboard.</p></div>
+    </div>
+    <div class="container" style="margin-top: 32px"><p class="muted">Need strategy for a larger or regulated business? See <a href="https://bronson.co.za">Growth OS on bronson.co.za</a>.</p></div>
+  </section>
+</ServicePage>

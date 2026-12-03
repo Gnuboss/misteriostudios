@@ -1,0 +1,25 @@
+---
+// Answers stay visible (no accordions) so AI Overviews and readers see them at once.
+export interface FaqItem { q: string; a: string }
+interface Props { items: FaqItem[]; title?: string }
+const { items, title = 'Questions people ask' } = Astro.props;
+---
+<section class="section">
+  <div class="narrow stack-lg">
+    <h2 class="h-lg">{title}</h2>
+    <dl class="faq">
+      {items.map((item) => (
+        <div class="item">
+          <dt><h3>{item.q}</h3></dt>
+          <dd class="muted">{item.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .faq { margin: 0; }
+  .item { padding: 24px 0; border-top: 1.5px solid var(--paper-deep); }
+  dd { margin: 8px 0 0; }
+</style>

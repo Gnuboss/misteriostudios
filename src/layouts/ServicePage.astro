@@ -1,0 +1,32 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq, { type FaqItem } from '../components/Faq.astro';
+import RoadmapCTA from '../components/RoadmapCTA.astro';
+import { faqSchema, breadcrumb } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  path: string;
+  crumb: string;
+  faq?: FaqItem[];
+  schema?: Record<string, unknown>[];
+}
+const { title, description, eyebrow, heading, lead, path, crumb, faq = [], schema = [] } = Astro.props;
+const crumbs = path.startsWith('/studio/') && path !== '/studio/'
+  ? [{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }, { name: crumb, path }]
+  : [{ name: 'Home', path: '/' }, { name: crumb, path }];
+const pageSchema = [...schema, breadcrumb(crumbs), ...(faq.length ? [faqSchema(faq)] : [])];
+---
+<Base {title} {description} schema={pageSchema}>
+  <PageHero {eyebrow} title={heading} {lead}>
+    <slot name="hero-actions" />
+  </PageHero>
+  <slot />
+  {faq.length > 0 && <Faq items={faq} />}
+  <RoadmapCTA />
+</Base>

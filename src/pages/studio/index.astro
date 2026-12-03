@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import RoadmapCTA from '../../components/RoadmapCTA.astro';
+import { breadcrumb } from '../../data/schema';
+
+const services = [
+  { problem: 'Nobody remembers us', name: 'Branding and graphic design', href: '/studio/branding/', body: 'Logo, palette, type and a brand kit that makes you recognisable everywhere.' },
+  { problem: 'Our website is old, slow or embarrassing', name: 'Websites', href: '/studio/websites/', body: 'Custom sites on WordPress + Divi 5 or Astro, built to load fast and rank.' },
+  { problem: 'We need one page for a campaign', name: 'Landing pages', href: '/studio/landing-pages/', body: 'A single conversion-focused page, live in days, not months.' },
+  { problem: 'Nobody looks after our site', name: 'Care', href: '/studio/care/', body: 'Hosting, updates, backups, security and edits with a 48-hour turnaround.' },
+  { problem: 'Nobody can find us on Google', name: 'SEO', href: '/studio/seo/', body: 'Technical SEO, Google Business Profile, content and authority building.' },
+  { problem: 'Our Divi site needs Divi 5', name: 'Divi 5 migration', href: '/divi-5-migration/', body: 'We rebuild your Divi 4 site on Divi 5 and keep your rankings.' },
+];
+---
+<Base
+  title="Studio Services | Misterio Studio"
+  description="Branding, websites, landing pages, Care and SEO. Start with the problem you have and pick the service that solves it."
+  schema={[breadcrumb([{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }])]}
+>
+  <PageHero eyebrow="Studio" title="What do you need fixed?" lead="Start with the problem. Each service below solves one, and they work best together: build, care, grow." />
+  <section class="section" style="padding-top: 0">
+    <div class="container grid">
+      {services.map((s) => (
+        <a class="card service" href={s.href}>
+          <span class="eyebrow">{s.problem}</span>
+          <h2 class="h-md">{s.name}</h2>
+          <p class="muted">{s.body}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <RoadmapCTA />
+</Base>
+
+<style>
+  .service { display: flex; flex-direction: column; gap: 12px; color: var(--ink); text-decoration: none; }
+  .service:hover h2 { text-decoration: underline; }
+</style>

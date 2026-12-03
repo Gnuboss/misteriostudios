@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import RoadmapCTA from '../components/RoadmapCTA.astro';
+import { prices, usd, site } from '../data/site';
+import { faqSchema, serviceSchema, breadcrumb } from '../data/schema';
+
+const updated = '2026-12-03';
+const faq = [
+  { q: 'Is a website care plan worth it?', a: 'For most businesses, yes: one hacked site, broken update or lost backup costs more to fix than a year of care. If your site rarely changes and you are comfortable doing updates yourself, you may not need one.' },
+  { q: 'Can I cancel a care plan?', a: 'With Misterio Studio, Care is month to month unless your build was discounted for Care, in which case the minimum term is 12 months.' },
+  { q: 'Do I own my website if I am on a care plan?', a: 'You should. Check that the agreement says who owns the site and what a handover costs if you leave. Ours spells both out.' },
+  { q: 'What happens if my site gets hacked?', a: 'A good care plan includes security monitoring and backups, so the site can be cleaned or restored quickly. Ask any provider how fast they respond and whether clean-up is included.' },
+  { q: 'Is hosting included in a care plan?', a: 'Often, but not always. Misterio Studio includes hosting in every Care plan.' },
+  { q: 'Does a care plan include SEO?', a: `Basic plans usually do not. At Misterio Studio, SEO is added in Care + SEO from ${usd(prices.careSeo.astro)}/month.` },
+];
+
+const article = {
+  '@type': 'Article',
+  headline: 'What does a website care plan cost?',
+  author: { '@type': 'Person', name: site.founder, url: site.founderUrl },
+  publisher: { '@id': `${site.url}/#organization` },
+  datePublished: updated,
+  dateModified: updated,
+};
+---
+<Base
+  title="Website Care Plans: What's Included and What They Cost (2026) | Misterio Studio"
+  description={`What a website care plan includes, what drives the price, and what we charge: from ${usd(prices.care.astro)}/month for Astro and ${usd(prices.care.wp)}/month for WordPress.`}
+  schema={[
+    article,
+    faqSchema(faq),
+    serviceSchema('Website care plans', 'Hosting, updates, backups, security and edits for websites.', [
+      { name: 'Care (Astro)', price: prices.care.astro },
+      { name: 'Care (WordPress)', price: prices.care.wp },
+      { name: 'Care + SEO (Astro)', price: prices.careSeo.astro },
+      { name: 'Growth Retainer (Astro)', price: prices.growth.astro },
+    ]),
+    breadcrumb([{ name: 'Home', path: '/' }, { name: 'Website care plan cost', path: '/website-care-plan-cost/' }]),
+  ]}
+>
+  <article class="section">
+    <div class="narrow prose">
+      <span class="eyebrow">Guide · Updated <time datetime={updated}>3 December 2026</time> · By {site.founder}</span>
+      <h1 class="h-xl">What does a website care plan cost?</h1>
+      <p class="lead"><strong>A website care plan is a monthly fee for keeping your site hosted, updated, backed up, secure and edited. The price depends mainly on your platform (WordPress needs more upkeep than a static site), how many edit hours are included, and whether SEO is part of it. At Misterio Studio, Care costs {usd(prices.care.astro)}/month for an Astro site and {usd(prices.care.wp)}/month for WordPress.</strong></p>
+
+      <h2>What's included in a website care plan?</h2>
+      <ul>
+        <li>Hosting and SSL</li>
+        <li>Core, theme and plugin updates</li>
+        <li>Backups</li>
+        <li>Security monitoring</li>
+        <li>Uptime monitoring</li>
+        <li>Performance checks</li>
+        <li>A set number of edit hours each month</li>
+        <li>A monthly report</li>
+      </ul>
+
+      <h2>How much does a care plan cost by type of site?</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Plan</th><th>Astro site</th><th>WordPress site</th><th>Adds</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Care</strong></td><td>{usd(prices.care.astro)}/mo</td><td>{usd(prices.care.wp)}/mo</td><td>Everything in the list above, 1 edit hour</td></tr>
+            <tr><td><strong>Care + SEO</strong></td><td>{usd(prices.careSeo.astro)}/mo</td><td>{usd(prices.careSeo.wp)}/mo</td><td>Technical SEO, Google Business Profile, 2 content pieces</td></tr>
+            <tr><td><strong>Growth Retainer</strong></td><td>{usd(prices.growth.astro)}/mo</td><td>{usd(prices.growth.wp)}/mo</td><td>4 content pieces, authority building, CRO, strategy</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Misterio Studio prices, in USD. Pay yearly and get 12 months for the price of 10.</p>
+
+      <h2>Why does WordPress care cost more than Astro?</h2>
+      <p>A WordPress site runs plugins, a theme and a database that all need regular updates and can each break or be attacked. An Astro site is pre-built static pages: there is nothing to patch on the server, so there is less to look after.</p>
+
+      <h2>Do you need a care plan?</h2>
+      <ul>
+        <li><strong>You probably do</strong> if your site brings in leads or sales, runs on WordPress, or changes more than a few times a year.</li>
+        <li><strong>You might not</strong> if your site rarely changes, is static, and you are comfortable handling updates and backups yourself.</li>
+      </ul>
+
+      <h2>Care plan or pay per fix?</h2>
+      <p>Without a plan, changes on a site we don't look after cost {usd(prices.hourly)}/hour with about five business days' turnaround. Two hours of fixes a month already costs more than WordPress Care ({usd(prices.care.wp)}), which also covers hosting, updates, backups and security.</p>
+
+      <div class="btn-row" style="margin-top: 32px">
+        <a class="btn btn-primary" href="/studio/care/">Compare Care plans</a>
+        <a class="btn btn-outline" href="/start/">Book a Roadmap</a>
+      </div>
+    </div>
+  </article>
+  <Faq items={faq} />
+  <RoadmapCTA />
+</Base>

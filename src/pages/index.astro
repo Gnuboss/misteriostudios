@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import OrbitHero from '../components/OrbitHero.astro';
+import PricingCards from '../components/PricingCards.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import RoadmapCTA from '../components/RoadmapCTA.astro';
+import { prices, usd } from '../data/site';
+
+const stages = [
+  {
+    n: '01 · Build',
+    color: 'var(--orange)',
+    title: 'Brand, websites and landing pages',
+    body: 'Logos and brand kits, conversion-focused landing pages, and full sites on WordPress + Divi 5 (edit it yourself) or Astro (fast, low maintenance).',
+    link: `Websites from ${usd(prices.astroStarter.standalone)} · ${usd(prices.astroStarter.onCare)} upfront on Care`,
+    href: '/studio/websites/',
+  },
+  {
+    n: '02 · Care',
+    color: 'var(--teal)',
+    title: 'We host it, update it and keep it fast',
+    body: 'Hosting, updates, backups, security and uptime monitoring, plus monthly edits with a 48-hour turnaround. No more chasing a developer.',
+    link: `Care from ${usd(prices.care.astro)} / month`,
+    href: '/studio/care/',
+  },
+  {
+    n: '03 · Grow',
+    color: 'var(--sun)',
+    title: 'SEO that brings in calls',
+    body: 'Technical SEO, Google Business Profile, content and authority building, reported in a live dashboard. Backed by 25+ years of search work.',
+    link: `Care + SEO from ${usd(prices.careSeo.astro)} / month`,
+    href: '/studio/seo/',
+    ring: true,
+  },
+];
+---
+<Base
+  title="Misterio Studio | WordPress & Astro Web Design, Care and SEO"
+  description="A South African studio in Costa Rica building WordPress and Astro websites, then hosting, updating and growing them. Prices in USD."
+  darkHeader
+>
+  <OrbitHero slot="hero" />
+
+  <section class="section">
+    <div class="container stack-lg">
+      <div class="stack">
+        <span class="eyebrow">Sound familiar?</span>
+        <h2 class="h-lg" style="max-width: 760px">Most small-business sites look the same, load slowly and nobody looks after them.</h2>
+      </div>
+      <div class="grid">
+        <div class="card stack"><h3>It looks like a template</h3><p class="muted">Nothing about it says who you are, so visitors forget you before the tab closes.</p></div>
+        <div class="card stack"><h3>Nobody can find it</h3><p class="muted">No SEO foundations, no Google Business Profile work, so the phone stays quiet.</p></div>
+        <div class="card stack"><h3>Nobody looks after it</h3><p class="muted">Plugins go stale, backups are a guess and every small change takes weeks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container stages">
+      {stages.map((s) => (
+        <div class="card-outline stage">
+          <svg aria-hidden="true" viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="56" fill="none" stroke="var(--ink)" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="34" fill={s.color} />
+            {s.ring && <circle cx="60" cy="60" r="44" fill="none" stroke="var(--ink)" stroke-width="3" />}
+          </svg>
+          <div class="stack">
+            <span class="eyebrow">{s.n}</span>
+            <h2 class="h-md">{s.title}</h2>
+            <p class="muted">{s.body}</p>
+            <a href={s.href}><strong>{s.link}</strong></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container stack-lg">
+      <div class="stack">
+        <span class="eyebrow">Monthly plans · USD</span>
+        <h2 class="h-lg">Pick an orbit</h2>
+      </div>
+      <PricingCards />
+      <p class="muted" style="font-size: 14px">Pay yearly: 12 months for the price of 10. <a href="/pricing/">Full pricing</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-lg">
+      <div class="head">
+        <div class="stack">
+          <span class="eyebrow">Projects</span>
+          <h2 class="h-lg">Work from the studio</h2>
+        </div>
+        <a href="/projects/"><strong>All projects</strong></a>
+      </div>
+      <ProjectCards />
+    </div>
+  </section>
+
+  <RoadmapCTA />
+</Base>
+
+<style>
+  .stages { display: flex; flex-direction: column; gap: 32px; }
+  .stage { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .stage > svg { flex: 0 0 auto; }
+  .stage > div { flex: 999 1 420px; min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+</style>

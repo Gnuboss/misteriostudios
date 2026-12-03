@@ -1,0 +1,28 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { serviceSchema } from '../../data/schema';
+import { prices, usd } from '../../data/site';
+
+const faq = [
+  { q: 'How fast can a landing page go live?', a: 'Most landing pages go live within one to two weeks of receiving your content.' },
+  { q: 'Can it live on my existing website?', a: 'Yes. We can build it on your current domain or on a campaign subdomain.' },
+];
+---
+<ServicePage
+  title="Landing Page Design | Misterio Studio"
+  description={`A conversion-focused landing page for ${usd(prices.landing.standalone)}, or ${usd(prices.landing.onCare)} when it sits on Care.`}
+  eyebrow="Studio · Landing pages"
+  heading="One page, one job, done well"
+  lead="For a campaign, a launch or a single offer: a page built around one action, with forms, tracking and schema in place."
+  path="/studio/landing-pages/"
+  crumb="Landing pages"
+  {faq}
+  schema={[serviceSchema('Landing page design', 'Conversion-focused landing pages for campaigns and offers.', [{ name: 'Landing page', price: prices.landing.standalone }])]}
+>
+  <section class="section" style="padding-top: 0">
+    <div class="container grid">
+      <div class="card stack"><h3>What's included</h3><ul class="muted"><li>Copy structure and layout</li><li>Forms and analytics</li><li>Schema and speed checks</li></ul></div>
+      <div class="card stack"><h3>Price</h3><p class="muted">{usd(prices.landing.standalone)} standalone, or {usd(prices.landing.onCare)} upfront on Care.</p></div>
+    </div>
+  </section>
+</ServicePage>
