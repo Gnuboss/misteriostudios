@@ -39,15 +39,16 @@ import { prices, usd } from '../data/site';
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding-bottom: 300px; }
-  .orbits { position: absolute; left: 0; bottom: 0; width: 100%; height: 300px; }
+  .hero { position: relative; overflow: hidden; padding-bottom: var(--orbit-h); }
+  /* Height follows the width on wide screens (viewBox is 1440×300), so nothing is cropped off the top. */
+  .hero { --orbit-h: max(300px, calc(100vw / 4.8)); }
+  .orbits { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--orbit-h); }
   .copy { position: relative; max-width: 1000px; margin: 0 auto; padding: 40px 32px 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
   .copy p { max-width: 620px; }
   .center { justify-content: center; }
   /* Phones: show the whole orbit system instead of a centre crop, with labels scaled up to stay readable. */
   @media (max-width: 760px) {
-    .hero { padding-bottom: calc(100vw / 4.8 + 32px); }
-    .orbits { height: calc(100vw / 4.8); }
+    .hero { --orbit-h: calc(100vw / 4.8); padding-bottom: calc(var(--orbit-h) + 32px); }
     .orbits :global(.lbl) { font-size: 34px; letter-spacing: 2px; }
   }
 </style>
