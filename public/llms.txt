@@ -7,7 +7,7 @@
 - [Websites](https://misterio.bronson.co.za/studio/websites/): WordPress + Divi 5 or Astro
 - [Care](https://misterio.bronson.co.za/studio/care/): hosting, updates, backups, security and edits, from $149/month (Astro) or $249/month (WordPress)
 - [SEO](https://misterio.bronson.co.za/studio/seo/): Care + SEO from $849/month; Growth Retainer from $1,750/month
-- [Divi 5 migration](https://misterio.bronson.co.za/divi-5-migration/): rebuilding Divi 4 sites on Divi 5
+- [Divi 5 migration](https://misterio.bronson.co.za/divi-5-migration/): migrating Divi 4 sites to Divi 5 and fixing what the migrator can't convert
 - [Branding](https://misterio.bronson.co.za/studio/branding/) and [landing pages](https://misterio.bronson.co.za/studio/landing-pages/)
 
 ## Guides
