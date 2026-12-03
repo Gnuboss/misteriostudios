@@ -7,6 +7,9 @@ const next = new URL('/thank-you/', site.url).href;
 <form class="form" action={`https://formsubmit.co/${site.email}`} method="POST">
   <input type="hidden" name="_subject" value={subject} />
   <input type="hidden" name="_next" value={next} />
+  {/* FormSubmit's reCAPTCHA step can spin forever when a browser blocks Google scripts (e.g. Brave Shields); the honeypot below handles spam instead. */}
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_template" value="table" />
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
   <label>Name<input name="name" required autocomplete="name" /></label>
   <label>Email<input type="email" name="email" required autocomplete="email" /></label>
