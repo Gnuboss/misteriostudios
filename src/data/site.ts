@@ -54,6 +54,7 @@ export const prices = {
   careSeo: { astro: 849, wp: 949 },
   growth: { astro: 1750, wp: 1850 },
   designSub: 1500,
+  divi: { simple: 500, standard: 950 },
 };
 
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -62,6 +63,34 @@ export const projects = [
   { name: 'bronson.co.za', tag: 'Studio · brand + Astro site', url: 'https://bronson.co.za', color: 'var(--night)', ink: 'var(--on-night)' },
   { name: 'jhbdrivingschool.co.za', tag: 'Client · Astro + Care', url: 'https://jhbdrivingschool.co.za', color: 'var(--teal)', ink: 'var(--on-color)' },
   { name: 'stemcelltreatmentnearme.com', tag: 'Client · WordPress + Divi + Care', url: 'https://stemcelltreatmentnearme.com', color: 'var(--sun)', ink: 'var(--on-color)' },
+];
+
+// Every public page, grouped. Drives the HTML sitemap page.
+export const siteMap = [
+  { group: 'Studio', links: [
+    { label: 'Home', href: '/' },
+    { label: 'Studio services', href: '/studio/' },
+    { label: 'Branding and graphic design', href: '/studio/branding/' },
+    { label: 'Websites', href: '/studio/websites/' },
+    { label: 'Landing pages', href: '/studio/landing-pages/' },
+    { label: 'Care', href: '/studio/care/' },
+    { label: 'SEO', href: '/studio/seo/' },
+  ] },
+  { group: 'Specialist services and guides', links: [
+    { label: 'WordPress web design, Costa Rica', href: '/wordpress-web-design-costa-rica/' },
+    { label: 'Divi 5 migration', href: '/divi-5-migration/' },
+    { label: 'What does a website care plan cost?', href: '/website-care-plan-cost/' },
+  ] },
+  { group: 'Work with us', links: [
+    { label: 'Pricing', href: '/pricing/' },
+    { label: 'Website & Growth Roadmap', href: '/start/' },
+    { label: 'Contact', href: '/contact/' },
+  ] },
+  { group: 'About', links: [
+    { label: 'About Misterio Studio', href: '/about/' },
+    { label: 'Projects', href: '/projects/' },
+    { label: 'Notes', href: '/notes/' },
+  ] },
 ];
 
 export const legalPages = [

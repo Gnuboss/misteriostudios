@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+interface Props {
+  frontmatter: { title: string; summary: string; updated: string };
+}
+const { title, summary, updated } = Astro.props.frontmatter;
+---
+<Base title={`${title} | Misterio Studio`} description={summary} noindex>
+  <PageHero eyebrow="Legal" title={title} lead={summary} />
+  <section class="section section-flush">
+    <div class="container prose">
+      <p class="notice"><strong>Draft for attorney review.</strong> Last updated {updated}. This wording does not apply until it has been reviewed.</p>
+      <slot />
+    </div>
+  </section>
+</Base>

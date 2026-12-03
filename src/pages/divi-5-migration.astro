@@ -7,26 +7,30 @@ const faq = [
   { q: 'Can I just run the Divi 5 migrator myself?', a: 'On a simple site, often yes. Anything the migrator cannot convert keeps running in Divi 4 compatibility mode, which can be slower. We handle those parts, test everything on staging and protect your SEO.' },
   { q: 'Will my design change?', a: 'Only if you want it to. We keep your current design, or use the move as a chance to refresh it.' },
   { q: 'Will I lose my Google rankings?', a: 'We keep your URLs, titles, meta descriptions and schema, set up redirects for anything that changes, and check Search Console after launch.' },
+  { q: 'How much does a Divi 5 migration cost?', a: `A simple site of up to 10 pages costs ${usd(prices.divi.simple)}; sites with 10 to 30 pages or third-party modules cost ${usd(prices.divi.standard)}. Larger or WooCommerce sites are quoted after an audit.` },
   { q: 'How long does a Divi 5 migration take?', a: 'It depends on the number of pages and custom layouts. We give you a fixed timeline after the audit.' },
   { q: 'Do I need a new Divi licence?', a: 'You need an active Elegant Themes licence to receive Divi 5 updates. We check yours during the audit.' },
 ];
 ---
 <ServicePage
   title="Divi 5 Migration Service | Misterio Studio"
-  description="We move Divi 4 WordPress sites to Divi 5 on a staging copy: run the migrator, fix what it can't convert, keep your URLs and rankings, then look after the site on Care."
+  description={`Divi 5 migration from ${usd(prices.divi.simple)}. We move Divi 4 WordPress sites to Divi 5 on a staging copy: run the migrator, fix what it can't convert, keep your URLs and rankings, then look after the site on Care.`}
   eyebrow="Divi 5 migration"
   heading="Divi 5 migration, done properly"
   lead="Divi 5 includes a migrator that converts most Divi 4 layouts automatically, but custom code, third-party modules and older layouts often need hands-on work. We migrate on a staging copy, fix what the migrator can't convert, protect your rankings, then keep the site updated on Care."
   path="/divi-5-migration/"
   crumb="Divi 5 migration"
   {faq}
-  schema={[serviceSchema('Divi 5 migration', 'Migrating Divi 4 WordPress sites to Divi 5, fixing unconverted content and preserving URLs and rankings.')]}
+  schema={[serviceSchema('Divi 5 migration', 'Migrating Divi 4 WordPress sites to Divi 5, fixing unconverted content and preserving URLs and rankings.', [
+    { name: 'Divi 5 migration (Simple)', price: prices.divi.simple },
+    { name: 'Divi 5 migration (Standard)', price: prices.divi.standard },
+  ])]}
 >
   <div slot="hero-actions" class="btn-row">
     <a class="btn btn-primary" href="/start/">Start with a migration audit</a>
   </div>
 
-  <section class="section" style="padding-top: 0">
+  <section class="section section-flush">
     <div class="container stack-lg">
       <h2 class="h-lg">How the migration works</h2>
       <ol class="steps">
@@ -41,10 +45,19 @@ const faq = [
   </section>
 
   <section class="section band">
-    <div class="container stack">
-      <h2 class="h-lg">Price</h2>
-      {/* TODO: set fixed migration prices by site size */}
-      <p class="muted">Fixed price by site size, quoted after the audit. [Prices to confirm.] Migrations that stay on WordPress Care ({usd(prices.care.wp)}/month) get the on-Care discount.</p>
+    <div class="container stack-lg">
+      <h2 class="h-lg">Prices</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Site</th><th>Includes</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Simple</strong></td><td>Up to 10 pages, standard Divi modules</td><td>{usd(prices.divi.simple)}</td></tr>
+            <tr><td><strong>Standard</strong></td><td>10 to 30 pages, or third-party modules or custom code</td><td>{usd(prices.divi.standard)}</td></tr>
+            <tr><td><strong>Complex</strong></td><td>WooCommerce, heavy customisation or more than 30 pages</td><td>Quoted after audit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Every migration includes a staging copy, a rollback plan and a Search Console check after launch. Keep the site on <a href="/studio/care/">WordPress Care</a> ({usd(prices.care.wp)}/month) afterwards and we handle every Divi update from then on.</p>
     </div>
   </section>
 </ServicePage>

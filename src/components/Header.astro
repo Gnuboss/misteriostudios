@@ -25,6 +25,10 @@ const { dark = false } = Astro.props;
   nav a:hover { text-decoration: underline; }
   .contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper) !important; font-weight: 700; }
   .contact:hover { text-decoration: none !important; background: var(--orange-deep); }
+  @media (max-width: 600px) {
+    nav { gap: 12px 20px; font-size: 15px; }
+    .contact { min-height: 40px; padding: 0 18px; }
+  }
   .dark .wordmark, .dark nav a { color: var(--on-night); }
   .dark .contact { background: var(--on-night); color: var(--night) !important; }
   .dark .contact:hover { background: var(--sun); }

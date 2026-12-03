@@ -19,7 +19,7 @@ const services = [
   schema={[breadcrumb([{ name: 'Home', path: '/' }, { name: 'Studio', path: '/studio/' }])]}
 >
   <PageHero eyebrow="Studio" title="What do you need fixed?" lead="Start with the problem. Each service below solves one, and they work best together: build, care, grow." />
-  <section class="section" style="padding-top: 0">
+  <section class="section section-flush">
     <div class="container grid">
       {services.map((s) => (
         <a class="card service" href={s.href}>

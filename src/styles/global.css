@@ -64,6 +64,12 @@ p { margin: 0; }
 .night .muted { color: var(--on-night-muted); }
 .night a:not(.btn) { color: var(--link-on-night); }
 .muted { color: var(--ink-muted); }
+.section-flush { padding-top: 0; }
+.measure { max-width: 680px; }
+.small { font-size: 14px; }
+.h3 { font-family: var(--font-sans); font-weight: 700; font-size: 22px; line-height: 1.3; }
+.plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.mt-3 { margin-top: var(--space-3); }
 
 .eyebrow {
   display: inline-block;

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { siteMap, legalPages } from '../data/site';
+
+const groups = [...siteMap, { group: 'Legal', links: [{ label: 'All policies', href: '/legal/' }, ...legalPages] }];
+---
+<Base title="Sitemap | Misterio Studio" description="Every page on the Misterio Studio website, grouped by section.">
+  <PageHero eyebrow="Sitemap" title="Every page, one list" lead="Search engines can use the XML sitemap at /sitemap-index.xml." />
+  <section class="section section-flush">
+    <div class="container grid">
+      {groups.map((g) => (
+        <nav aria-label={g.group} class="stack">
+          <h2 class="h3">{g.group}</h2>
+          <ul class="plain">
+            {g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  </section>
+</Base>
