@@ -1,7 +1,7 @@
 ---
 import { projects } from '../data/site';
 
-interface Props { items?: { name: string; tag: string; url: string; color: string; ink: string; body?: string }[] }
+interface Props { items?: { name: string; tag: string; url: string; color: string; ink: string; body?: string; cta?: string }[] }
 const { items = projects } = Astro.props;
 ---
 <div class="grid">
@@ -12,6 +12,7 @@ const { items = projects } = Astro.props;
       <span class="eyebrow">{p.tag}</span>
       <h3>{p.name}</h3>
       {p.body && <p class="muted">{p.body}</p>}
+      {p.cta && <span class="cta">{p.cta}</span>}
     </a>
   ))}
 </div>
@@ -21,4 +22,5 @@ const { items = projects } = Astro.props;
   .project:hover h3 { text-decoration: underline; }
   .frame { height: 220px; border-radius: var(--radius-arc) 0 0 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 22px; padding: 16px; text-align: center; }
   h3 { overflow-wrap: anywhere; }
+  .cta { font-weight: 700; color: var(--orange-deep); text-decoration: underline; text-underline-offset: 3px; }
 </style>

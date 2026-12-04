@@ -75,6 +75,9 @@ export const labProjects = [
     body: 'A private job application tracker with resume versions and a "fog index" showing how many applications have gone silent.' },
   { name: 'GhostDeck', tag: 'Lab · Node.js + macOS', url: 'https://github.com/Gnuboss/ghostdeck', color: 'var(--night)', ink: 'var(--on-night)',
     body: 'A retro hardware-style remote: control your Mac\'s volume and playback from any phone on the same Wi-Fi.' },
+  { name: 'Feral Monkey Systems', tag: 'Lab · digital sticker pack', url: 'https://musetechpublishing.gumroad.com/l/feral-monkey-digital-sticker-pack', color: 'var(--orange-deep)', ink: 'var(--on-brand)',
+    body: 'Ten reaction stickers for the chronically online, starring The Builder, The Analyst, The Scroller, The Void and The Ghosted. Transparent PNGs for iMessage, WhatsApp, Telegram and Slack.',
+    cta: 'Buy on Gumroad · $10' },
 ];
 
 // Every public page, grouped. Drives the HTML sitemap page.
