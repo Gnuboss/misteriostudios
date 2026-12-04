@@ -3,11 +3,25 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import RoadmapCTA from '../../components/RoadmapCTA.astro';
+import { labProjects } from '../../data/site';
 ---
-<Base title="Projects | Misterio Studio" description="Websites built and looked after by Misterio Studio, on WordPress + Divi and Astro.">
-  <PageHero eyebrow="Projects" title="Work from the studio" lead="Sites we've built and still look after. Full case studies are on the way." />
+<Base title="Projects | Misterio Studio" description="Websites built and looked after by Misterio Studio on WordPress + Divi and Astro, plus browser apps and games from the studio lab.">
+  <PageHero eyebrow="Projects" title="Work from the studio" lead="Sites we've built and still look after, plus tools and games from the studio's lab." />
   <section class="section section-flush">
-    <div class="container"><ProjectCards /></div>
+    <div class="container stack-lg">
+      <h2 class="h-lg">Client and studio sites</h2>
+      <ProjectCards />
+    </div>
+  </section>
+  <section class="section band">
+    <div class="container stack-lg">
+      <div class="stack">
+        <span class="eyebrow">From the lab</span>
+        <h2 class="h-lg">Tools and games we've built</h2>
+        <p class="muted measure">Small products made in the studio: browser apps, a game and a hardware-style remote. Each one is open source.</p>
+      </div>
+      <ProjectCards items={labProjects} />
+    </div>
   </section>
   <RoadmapCTA />
 </Base>

@@ -1,13 +1,17 @@
 ---
 import { projects } from '../data/site';
+
+interface Props { items?: { name: string; tag: string; url: string; color: string; ink: string; body?: string }[] }
+const { items = projects } = Astro.props;
 ---
 <div class="grid">
-  {projects.map((p) => (
+  {items.map((p) => (
     <a class="project" href={p.url} rel="noopener">
       {/* TODO: replace the colour block with a screenshot of the site */}
       <div class="frame" style={`background:${p.color};color:${p.ink}`}>{p.name}</div>
       <span class="eyebrow">{p.tag}</span>
       <h3>{p.name}</h3>
+      {p.body && <p class="muted">{p.body}</p>}
     </a>
   ))}
 </div>

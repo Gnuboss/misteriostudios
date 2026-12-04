@@ -65,6 +65,18 @@ export const projects = [
   { name: 'stemcelltreatmentnearme.com', tag: 'Client · WordPress + Divi + Care', url: 'https://stemcelltreatmentnearme.com', color: 'var(--sun)', ink: 'var(--on-color)' },
 ];
 
+// Tools and games built in the studio's lab, shown on the Projects page.
+export const labProjects = [
+  { name: 'Tarot Card of the Day', tag: 'Lab · browser game', url: 'https://tarot.bronson.co.za', color: 'var(--orange)', ink: 'var(--on-color)',
+    body: 'A slot-machine game that draws a major arcana card and its reading. One HTML file, no dependencies.' },
+  { name: 'MyLedger', tag: 'Lab · local-first web app', url: 'https://github.com/Gnuboss/myledger', color: 'var(--sun)', ink: 'var(--on-color)',
+    body: 'Quotes and invoices that run entirely in the browser: clients, line items, tax, PDF export and JSON backup. No server, no account.' },
+  { name: 'Logbook', tag: 'Lab · browser app', url: 'https://github.com/Gnuboss/logbook-job-tracker', color: 'var(--teal)', ink: 'var(--on-color)',
+    body: 'A private job application tracker with resume versions and a "fog index" showing how many applications have gone silent.' },
+  { name: 'GhostDeck', tag: 'Lab · Node.js + macOS', url: 'https://github.com/Gnuboss/ghostdeck', color: 'var(--night)', ink: 'var(--on-night)',
+    body: 'A retro hardware-style remote: control your Mac\'s volume and playback from any phone on the same Wi-Fi.' },
+];
+
 // Every public page, grouped. Drives the HTML sitemap page.
 export const siteMap = [
   { group: 'Studio', links: [
