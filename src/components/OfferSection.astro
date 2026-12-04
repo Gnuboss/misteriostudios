@@ -1,0 +1,43 @@
+---
+import { offer, offerLive, prices, usd } from '../data/site';
+const live = offerLive();
+const star = '90,0 102.8,17.1 120.8,5.4 127,25.9 147.9,21.1 146.7,42.4 167.9,45 159.5,64.7 178.6,74.4 164,90 178.6,105.6 159.5,115.3 167.9,135 146.7,137.6 147.9,158.9 127,154.1 120.8,174.6 102.8,162.9 90,180 77.2,162.9 59.2,174.6 53,154.1 32.1,158.9 33.3,137.6 12.1,135 20.5,115.3 1.4,105.6 16,90 1.4,74.4 20.5,64.7 12.1,45 33.3,42.4 32.1,21.1 53,25.9 59.2,5.4 77.2,17.1';
+---
+{live && (
+  <section class="offer" data-offer aria-labelledby="offer-title">
+    <div class="container grid-offer">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 180 180" width="180" height="180"><polygon points={star} fill="var(--paper)" stroke="var(--ink)" stroke-width="3" /></svg>
+        <div class="badge-text"><span class="eyebrow">Only</span><span class="big">{offer.spots}</span><span class="eyebrow">spots</span></div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Launch offer · book by {offer.endsLabel}</span>
+        <h2 id="offer-title" class="h-lg">Don't wait until 2027 to do something nice for your business</h2>
+        <ul class="perks">
+          <li>Your {usd(prices.roadmap)} Website &amp; Growth Roadmap, <strong>free</strong></li>
+          <li>Your <strong>first month of Care free</strong> on any build</li>
+          <li><strong>{offer.carePlanDiscount}% off</strong> any monthly plan for your first 12 months</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-night" href={offer.href}>Claim a founding spot</a>
+          <a class="btn btn-outline" href={offer.href + '#how-it-works'}>How it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .offer { background: var(--sun); color: var(--on-color); padding: 72px 0; border-top: var(--stroke-bold) solid var(--ink); border-bottom: var(--stroke-bold) solid var(--ink); }
+  .offer .eyebrow { color: var(--on-color); }
+  .grid-offer { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .grid-offer > .stack { flex: 999 1 480px; min-width: 0; }
+  .badge { position: relative; width: 180px; height: 180px; flex: 0 0 auto; }
+  .badge svg { position: absolute; inset: 0; }
+  .badge-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .big { font-family: var(--font-display); font-size: 64px; line-height: 0.9; }
+  .perks { padding-left: 1.2em; margin: 0; font-size: 19px; }
+  .perks li + li { margin-top: 6px; }
+  .btn-night { background: var(--ink); color: var(--paper); }
+  .btn-night:hover { background: var(--orange-deep); color: var(--on-brand); }
+</style>

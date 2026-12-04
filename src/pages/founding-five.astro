@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Faq from '../components/Faq.astro';
+import { offer, offerLive, prices, usd } from '../data/site';
+import { faqSchema, breadcrumb } from '../data/schema';
+
+const live = offerLive();
+const faq = [
+  { q: 'Do I have to start work in December?', a: `No. Book by ${offer.endsLabel} to lock in the offer; the Roadmap and build can start in January.` },
+  { q: 'Which builds qualify for the free month of Care?', a: 'Any website or landing page build, on WordPress + Divi 5 or Astro, that goes onto a Care plan.' },
+  { q: 'How does the 15% discount work?', a: `You pay ${offer.carePlanDiscount}% less on Care, Care + SEO or the Growth Retainer for your first 12 months on the plan.` },
+  { q: 'What happens when the five spots are gone?', a: 'The offer closes, even before the deadline. Standard pricing applies after that.' },
+  { q: 'Can I claim it if I am outside Costa Rica?', a: 'Yes. Clients in South Africa and anywhere else qualify. Prices are in USD with no taxes added.' },
+];
+const offerSchema = {
+  '@type': 'Offer',
+  name: `${offer.name}: free Roadmap, first month of Care free and ${offer.carePlanDiscount}% off monthly plans`,
+  url: new URL(offer.href, 'https://misterio.bronson.co.za').href,
+  price: 0,
+  priceCurrency: 'USD',
+  validThrough: offer.endsAt,
+  seller: { '@id': 'https://misterio.bronson.co.za/#organization' },
+};
+---
+<Base
+  title={`${offer.name} Launch Offer | Misterio Studio`}
+  description={`Book by ${offer.endsLabel}: a free ${usd(prices.roadmap)} Roadmap, your first month of Care free and ${offer.carePlanDiscount}% off monthly plans for a year. Five spots.`}
+  schema={[offerSchema, faqSchema(faq), breadcrumb([{ name: 'Home', path: '/' }, { name: offer.name, path: offer.href }])]}
+>
+  <PageHero eyebrow={`Launch offer · ${offer.spots} spots · book by ${offer.endsLabel}`} title="Don't wait until 2027 to do something nice for your business" lead="Misterio Studio is taking five founding clients before the year ends. Book now, start in January with a plan already in hand." />
+
+  <div data-offer-ended hidden>
+    <section class="section section-flush">
+      <div class="container prose">
+        <p class="notice"><strong>This offer has ended.</strong> Thanks to everyone who claimed a spot. You can still <a href="/start/">book a Roadmap</a> at the standard price.</p>
+      </div>
+    </section>
+  </div>
+
+  {live && (
+    <div data-offer>
+      <section class="section section-flush">
+        <div class="container grid">
+          <div class="card stack"><span class="eyebrow">Worth {usd(prices.roadmap)}</span><h2 class="h-md">Free Roadmap</h2><p class="muted">An audit of your site, brand and search position, the right stack for you and a fixed quote.</p></div>
+          <div class="card stack"><span class="eyebrow">Worth up to {usd(prices.care.wp)}</span><h2 class="h-md">First month of Care free</h2><p class="muted">Hosting, updates, backups, security and edits, free for your first month after launch on any build.</p></div>
+          <div class="card stack"><span class="eyebrow">For 12 months</span><h2 class="h-md">{offer.carePlanDiscount}% off monthly plans</h2><p class="muted">On Care, Care + SEO or the Growth Retainer for your first year.</p></div>
+        </div>
+      </section>
+
+      <section class="section band" id="how-it-works">
+        <div class="container cols">
+          <div class="stack">
+            <h2 class="h-lg">How it works</h2>
+            <ol class="steps">
+              <li><strong>Claim your spot</strong> with the form by {offer.endsLabel}.</li>
+              <li><strong>Get your free Roadmap.</strong> We audit your site and send a plan and fixed quote.</li>
+              <li><strong>Go ahead if it fits.</strong> Builds start in January; a typical WordPress project takes four weeks.</li>
+              <li><strong>Launch onto Care,</strong> with your first month free and {offer.carePlanDiscount}% off for a year.</li>
+            </ol>
+            <p class="muted small">One offer per business. Spots are confirmed in the order forms arrive. The offer closes when five spots are taken or at the end of {offer.endsLabel}, whichever comes first.</p>
+          </div>
+          <div class="stack">
+            <h2 class="h-md">Claim a founding spot</h2>
+            <EnquiryForm subject={`${offer.name} claim`} roadmap offerMode="locked" />
+          </div>
+        </div>
+      </section>
+    </div>
+  )}
+
+  <Faq items={faq} />
+</Base>
+
+<style>
+  .cols { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+  .steps { padding-left: 1.4em; display: grid; gap: 12px; margin: 0; }
+</style>

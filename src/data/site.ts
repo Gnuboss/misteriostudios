@@ -57,6 +57,19 @@ export const prices = {
   divi: { simple: 500, standard: 950 },
 };
 
+// Limited-time offer. Expiry is enforced at build time and in the browser
+// (see OfferExpiry in Base.astro), so it switches off on its own after the deadline.
+export const offer = {
+  name: 'Founding Five',
+  href: '/founding-five/',
+  spots: 5,
+  endsLabel: '31 December 2026',
+  // End of 31 Dec 2026 in Costa Rica (UTC-6).
+  endsAt: '2027-01-01T06:00:00Z',
+  carePlanDiscount: 15,
+};
+export const offerLive = () => Date.now() < Date.parse(offer.endsAt);
+
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export const projects = [
@@ -99,6 +112,7 @@ export const siteMap = [
   { group: 'Work with us', links: [
     { label: 'Pricing', href: '/pricing/' },
     { label: 'Website & Growth Roadmap', href: '/start/' },
+    { label: 'Founding Five launch offer', href: '/founding-five/' },
     { label: 'Contact', href: '/contact/' },
   ] },
   { group: 'About', links: [

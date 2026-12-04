@@ -4,6 +4,7 @@ import OrbitHero from '../components/OrbitHero.astro';
 import PricingCards from '../components/PricingCards.astro';
 import ProjectCards from '../components/ProjectCards.astro';
 import RoadmapCTA from '../components/RoadmapCTA.astro';
+import OfferSection from '../components/OfferSection.astro';
 import { prices, usd } from '../data/site';
 
 const stages = [
@@ -40,6 +41,8 @@ const stages = [
   darkHeader
 >
   <OrbitHero slot="hero" />
+
+  <OfferSection />
 
   <section class="section">
     <div class="container stack-lg">

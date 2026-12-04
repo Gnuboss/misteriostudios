@@ -1,7 +1,13 @@
 ---
-import { site } from '../data/site';
-interface Props { subject: string; roadmap?: boolean }
-const { subject, roadmap = false } = Astro.props;
+import { site, offer, offerLive } from '../data/site';
+interface Props {
+  subject: string;
+  roadmap?: boolean;
+  /** 'locked' = offer page (always claimed); 'optional' = checkbox on /start/. */
+  offerMode?: 'locked' | 'optional';
+}
+const { subject, roadmap = false, offerMode } = Astro.props;
+const showOffer = offerMode && offerLive();
 const next = new URL('/thank-you/', site.url).href;
 ---
 <form class="form" action={`https://formsubmit.co/${site.email}`} method="POST">
@@ -25,8 +31,15 @@ const next = new URL('/thank-you/', site.url).href;
       </select>
     </label>
   )}
+  {showOffer && offerMode === 'locked' && <input type="hidden" name="offer" value={offer.name} />}
+  {showOffer && offerMode === 'optional' && (
+    <label class="check" data-offer>
+      <input type="checkbox" name="offer" value={offer.name} />
+      <span>Claim the <a href={offer.href}>{offer.name}</a> offer (book by {offer.endsLabel})</span>
+    </label>
+  )}
   <label>Tell us about the project<textarea name="message" rows="5" required></textarea></label>
-  <button class="btn btn-primary" type="submit">{roadmap ? 'Request my Roadmap' : 'Send message'}</button>
+  <button class="btn btn-primary" type="submit">{offerMode === 'locked' ? 'Claim my founding spot' : roadmap ? 'Request my Roadmap' : 'Send message'}</button>
   <p class="muted small">We reply within two business days. See our <a href="/legal/privacy/">privacy policy</a>.</p>
 </form>
 
@@ -34,5 +47,7 @@ const next = new URL('/thank-you/', site.url).href;
   .form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
   label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
   input, textarea, select { font: inherit; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); }
+  .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
+  .check input { width: 20px; height: 20px; padding: 0; margin-top: 3px; accent-color: var(--orange-deep); }
   button { align-self: flex-start; border: 0; cursor: pointer; }
 </style>

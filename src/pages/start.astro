@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import { prices, usd } from '../data/site';
+import { prices, usd, offer, offerLive } from '../data/site';
 import { serviceSchema } from '../data/schema';
 ---
 <Base
@@ -22,8 +22,11 @@ import { serviceSchema } from '../data/schema';
           <li>A recommended stack: WordPress + Divi 5 or Astro</li>
           <li>A scoped, fixed quote</li>
         </ul>
+        {offerLive() && (
+          <p class="notice" data-offer><strong>{offer.name}:</strong> book by {offer.endsLabel} and your Roadmap is free, plus a free month of Care and {offer.carePlanDiscount}% off monthly plans. <a href={offer.href}>See the offer</a>.</p>
+        )}
       </div>
-      <EnquiryForm subject="Roadmap request" roadmap />
+      <EnquiryForm subject="Roadmap request" roadmap offerMode="optional" />
     </div>
   </section>
 </Base>
