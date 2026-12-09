@@ -70,6 +70,22 @@ export const offer = {
 };
 export const offerLive = () => Date.now() < Date.parse(offer.endsAt);
 
+// "Gift a Website" nomination giveaway. The form hides itself after closesAt
+// (at build time and in the browser), so it switches off without a rebuild.
+export const giveaway = {
+  name: 'Gift a Website',
+  href: '/gift-a-website/',
+  rulesHref: '/gift-a-website/rules/',
+  opensLabel: '9 December 2026',
+  closesLabel: '31 December 2026',
+  // End of 31 Dec 2026 in Costa Rica (UTC-6).
+  closesAt: '2027-01-01T06:00:00Z',
+  shortlistLabel: '5 January 2027',
+  voteClosesLabel: '11 January 2027',
+  winnerLabel: '13 January 2027',
+};
+export const nominationsOpen = () => Date.now() < Date.parse(giveaway.closesAt);
+
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export const projects = [
@@ -113,6 +129,8 @@ export const siteMap = [
     { label: 'Pricing', href: '/pricing/' },
     { label: 'Website & Growth Roadmap', href: '/start/' },
     { label: 'Founding Five launch offer', href: '/founding-five/' },
+    { label: 'Gift a Website: nominate someone', href: '/gift-a-website/' },
+    { label: 'Gift a Website: official rules', href: '/gift-a-website/rules/' },
     { label: 'Contact', href: '/contact/' },
   ] },
   { group: 'About', links: [

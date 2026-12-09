@@ -8,7 +8,7 @@ export default defineConfig({
   // Prefetch internal links on hover so page changes feel instant.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
-    // Thank-you page is noindexed, so keep it out of the sitemap.
-    sitemap({ filter: (page) => !page.includes('/thank-you/') }),
+    // Thank-you pages are noindexed, so keep it out of the sitemap.
+    sitemap({ filter: (page) => !page.includes('/thank-you/') && !page.includes('/gift-a-website/thanks/') }),
   ],
 });

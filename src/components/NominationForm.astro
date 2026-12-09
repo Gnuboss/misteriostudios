@@ -1,0 +1,57 @@
+---
+import { site, giveaway } from '../data/site';
+const next = new URL(`${giveaway.href}thanks/`, site.url).href;
+---
+<form class="form" action={`https://formsubmit.co/${site.email}`} method="POST">
+  <input type="hidden" name="_subject" value={`${giveaway.name} nomination`} />
+  <input type="hidden" name="_next" value={next} />
+  {/* Same setup as EnquiryForm: honeypot instead of FormSubmit's reCAPTCHA. */}
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <fieldset>
+    <legend>About you</legend>
+    <label>Your name<input name="nominator_name" required autocomplete="name" /></label>
+    <label>Your email<input type="email" name="email" required autocomplete="email" /></label>
+    <label>Your phone or WhatsApp (optional)<input type="tel" name="nominator_phone" autocomplete="tel" /></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Who you're nominating</legend>
+    <label>Nominee's name (person or organisation)<input name="nominee_name" required /></label>
+    <label>Business, project or charity name<input name="nominee_org" required /></label>
+    <label>Where they're based (city and country)<input name="nominee_location" required /></label>
+    <label>Their current website or social page, if any<input name="nominee_url" placeholder="https://" /></label>
+    <label>Nominee's email or phone, so we can tell them<input name="nominee_contact" required /></label>
+    <label>What do they do, and who do they help?<textarea name="nominee_work" rows="4" required></textarea></label>
+    <label>Why do they deserve a free website?<textarea name="nominee_why" rows="4" required></textarea></label>
+  </fieldset>
+
+  <label class="check">
+    <input type="checkbox" name="nominee_consent" value="Yes" required />
+    <span>I confirm the nominee would be happy to be contacted about this nomination.</span>
+  </label>
+  <label class="check">
+    <input type="checkbox" name="rules_accepted" value="Yes" required />
+    <span>I'm 18 or over and I agree to the <a href={giveaway.rulesHref}>official rules</a>.</span>
+  </label>
+  <label class="check">
+    <input type="checkbox" name="follow_up_ok" value="Yes" />
+    <span>Misterio Studio may contact me about this campaign and related services (optional).</span>
+  </label>
+
+  <button class="btn btn-primary" type="submit">Send my nomination</button>
+  <p class="muted small">You can nominate more than one person; send the form once for each. See our <a href="/legal/privacy/">privacy policy</a>.</p>
+</form>
+
+<style>
+  .form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 16px; }
+  legend { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; padding: 0; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+  input, textarea { font: inherit; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); }
+  .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
+  .check input { width: 20px; height: 20px; padding: 0; margin-top: 3px; flex-shrink: 0; accent-color: var(--orange-deep); }
+  button { align-self: flex-start; border: 0; cursor: pointer; }
+</style>

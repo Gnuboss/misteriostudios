@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import NominationForm from '../../components/NominationForm.astro';
+import Faq from '../../components/Faq.astro';
+import { giveaway as g, nominationsOpen } from '../../data/site';
+import { faqSchema, breadcrumb } from '../../data/schema';
+
+const open = nominationsOpen();
+const faq = [
+  { q: 'Can I nominate myself?', a: 'No. This one is about recognising someone else. If you would like a website for your own business, have a look at our Founding Five offer instead.' },
+  { q: 'Who can be nominated?', a: 'Small businesses, nonprofits, charities, community projects and individuals whose work helps other people. They can be anywhere in the world, as we build and deliver the site remotely.' },
+  { q: 'What does the winner pay?', a: 'Only their domain name, which is registered in their own name (usually USD 10–15 a year). The design, build, hosting setup and three months of edits are free.' },
+  { q: 'How is the winner chosen?', a: `We pick a shortlist of 3 to 5 finalists from the nominations and announce it on ${g.shortlistLabel}. The public then votes, and the finalist with the most votes wins.` },
+  { q: 'Do nominations from more people help?', a: 'We note them, and they show us how much a nominee is valued, but the shortlist is based on impact and need, not on the number of nominations.' },
+  { q: 'What happens after the three free months?', a: 'The winner keeps their site and its files. They can look after it themselves or choose a paid Care plan. There is no obligation.' },
+];
+---
+<Base
+  title={`${g.name}: nominate someone doing good | Misterio Studio`}
+  description={`Know someone doing good who needs a website? Nominate them by ${g.closesLabel} to win a free professionally built 5-page website from Misterio Studio.`}
+  schema={[faqSchema(faq), breadcrumb([{ name: 'Home', path: '/' }, { name: g.name, path: g.href }])]}
+>
+  <PageHero
+    eyebrow={`Giveaway · nominations close ${g.closesLabel}`}
+    title="Know someone doing good who deserves a great website?"
+    lead="We're giving a professionally built website to a small business, charity, community project or person whose work helps others. Tell us who it should go to."
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#nominate">Nominate someone</a>
+      <a class="btn btn-outline" href={g.rulesHref}>Read the rules</a>
+    </div>
+  </PageHero>
+
+  <section class="section section-flush">
+    <div class="container grid">
+      <div class="card stack"><span class="eyebrow">The winner</span><h2 class="h-md">A free 5-page website</h2><p class="muted">Designed and built for them, mobile-friendly, set up to be found on Google, hosted, with three months of edits after launch.</p></div>
+      <div class="card stack"><span class="eyebrow">Two runners-up</span><h2 class="h-md">A full website audit</h2><p class="muted">A review of their site and online presence, with a written action plan they can use straight away.</p></div>
+      <div class="card stack"><span class="eyebrow">Every nominee</span><h2 class="h-md">A personal video review</h2><p class="muted">A short recorded walkthrough of their online presence, with practical tips, just for being nominated.</p></div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container stack-lg">
+      <h2 class="h-lg">How it works</h2>
+      <ol class="timeline">
+        <li><span class="eyebrow">{g.opensLabel} – {g.closesLabel}</span><strong>Nominate</strong><p class="muted">Use the form below. Tell us who they are and why they deserve it.</p></li>
+        <li><span class="eyebrow">{g.shortlistLabel}</span><strong>Shortlist</strong><p class="muted">We choose 3 to 5 finalists and share their stories.</p></li>
+        <li><span class="eyebrow">Until {g.voteClosesLabel}</span><strong>Public vote</strong><p class="muted">Everyone votes for the finalist they want to win.</p></li>
+        <li><span class="eyebrow">{g.winnerLabel}</span><strong>Winner announced</strong><p class="muted">Then we build their site and share the before and after.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="nominate">
+    <div class="container cols">
+      <div class="stack">
+        <h2 class="h-lg">Nominate someone</h2>
+        <p class="lead muted">It takes about three minutes. The more we know about their work and the people they help, the stronger the nomination.</p>
+        <ul class="plain small muted">
+          <li>✓ Free to enter, no purchase needed</li>
+          <li>✓ Nominate as many people as you like</li>
+          <li>✓ Comments and tags on social media don't count. Use this form.</li>
+        </ul>
+        <p class="small"><a href={g.rulesHref}>Read the full official rules</a></p>
+      </div>
+      <div>
+        <div data-giveaway-closed hidden={open}>
+          <p class="notice"><strong>Nominations are closed.</strong> Thank you to everyone who nominated someone. Follow Misterio Studio on LinkedIn or Facebook for the shortlist and the public vote.</p>
+        </div>
+        {open && <div data-giveaway-open><NominationForm /></div>}
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+
+  {/* Hides the form in the browser after the deadline, without a rebuild. */}
+  <script is:inline define:vars={{ closesAt: g.closesAt }}>
+    if (Date.now() >= Date.parse(closesAt)) {
+      document.querySelectorAll('[data-giveaway-open]').forEach((el) => el.remove());
+      document.querySelectorAll('[data-giveaway-closed]').forEach((el) => { el.hidden = false; });
+    }
+  </script>
+</Base>
+
+<style>
+  .cols { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: step; }
+  .timeline li { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: var(--stroke-bold) solid var(--orange); }
+  .timeline strong { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.1; }
+</style>
