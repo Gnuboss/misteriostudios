@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalPage.astro
 title: Privacy policy
 summary: What personal information Misterio Studio collects, why, and your rights under South Africa's POPIA and the EU GDPR.
-updated: 3 December 2026
+updated: 8 December 2026
 ---
 
 ## 1. Who is responsible
@@ -12,6 +12,7 @@ Misterio Studio is a trading name of Bronson Harrington, a sole proprietor based
 ## 2. What we collect
 
 - **Enquiry forms:** your name, email address, website and message when you use the Contact or Roadmap forms.
+- **Gift a Website nominations:** your name and contact details, and the nominee's name, organisation, location, contact details and the reasons you give, when you use the nomination form. We use these to run the giveaway, contact nominees who agreed to be contacted, and follow up with you if you ticked the box allowing it.
 - **Client records:** contact details, project information, invoices and correspondence when you become a client.
 - **Technical data:** our host keeps standard server logs (such as IP address and browser type) to run and protect the site.
 

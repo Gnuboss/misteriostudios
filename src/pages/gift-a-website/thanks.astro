@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { giveaway as g } from '../../data/site';
+---
+<Base title={`Nomination received | ${g.name} | Misterio Studio`} description="Your Gift a Website nomination has reached Misterio Studio." noindex>
+  <PageHero
+    eyebrow="Nomination received"
+    title="Thank you, your nomination is in orbit"
+    lead={`We'll announce the shortlist on ${g.shortlistLabel}. Know someone else doing good? You can nominate them too, or share the giveaway so more people hear about it.`}
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href={`${g.href}#nominate`}>Nominate someone else</a>
+      <a class="btn btn-outline" href={g.rulesHref}>Read the rules</a>
+    </div>
+  </PageHero>
+</Base>
