@@ -2,7 +2,7 @@
 import { site, giveaway } from '../data/site';
 const next = new URL(`${giveaway.href}thanks/`, site.url).href;
 ---
-<form class="form" action={`https://formsubmit.co/${site.email}`} method="POST">
+<form class="form" id="nomination-form" action={`https://formsubmit.co/${site.email}`} data-ajax={`https://formsubmit.co/ajax/${site.email}`} data-next={`${giveaway.href}thanks/`} method="POST">
   <input type="hidden" name="_subject" value={`${giveaway.name} nomination`} />
   <input type="hidden" name="_next" value={next} />
   {/* Same setup as EnquiryForm: honeypot instead of FormSubmit's reCAPTCHA. */}
@@ -42,8 +42,43 @@ const next = new URL(`${giveaway.href}thanks/`, site.url).href;
   </label>
 
   <button class="btn btn-primary" type="submit">Send my nomination</button>
+  <p class="form-status small" role="status" aria-live="polite"></p>
   <p class="muted small">You can nominate more than one person; send the form once for each. See our <a href="/legal/privacy/">privacy policy</a>.</p>
 </form>
+
+<script>
+  // Sends the nomination in the background so people see progress and can't
+  // double-submit, then goes to the thank-you page. If anything fails, the
+  // form falls back to a normal FormSubmit post (which redirects via _next).
+  const form = document.getElementById('nomination-form') as HTMLFormElement | null;
+  if (form) {
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const status = form.querySelector('.form-status') as HTMLElement;
+    let fallback = false;
+    form.addEventListener('submit', async (e) => {
+      if (fallback) return;
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      status.textContent = 'Sending your nomination. This can take a few seconds.';
+      try {
+        const res = await fetch(form.dataset.ajax!, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+        window.location.href = form.dataset.next!;
+      } catch {
+        status.textContent = 'Still sending…';
+        fallback = true;
+        form.submit();
+      }
+    });
+  }
+</script>
 
 <style>
   .form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
@@ -54,4 +89,6 @@ const next = new URL(`${giveaway.href}thanks/`, site.url).href;
   .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
   .check input { width: 20px; height: 20px; padding: 0; margin-top: 3px; flex-shrink: 0; accent-color: var(--orange-deep); }
   button { align-self: flex-start; border: 0; cursor: pointer; }
+  button:disabled { opacity: 0.7; cursor: progress; }
+  .form-status:empty { display: none; }
 </style>
